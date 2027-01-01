@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 698 passed, 0 failed.
+`python3 tests/test_site.py` — 727 passed, 0 failed.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 
@@ -77,4 +77,4 @@ Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus hon
 
 ## Footer content balance 1.3.0
 
-698 passed with 0 failed. Browser residual on 1.2.9: column bottoms at about 20, 50, 105 plus 185 pixels above the divider from honest to brand. Brand plus supply gained true lines. Honest status compressed. Explore kept. Fractions 1.42, 0.44, 1.28 plus 1.18. Assertions cover brand estate lines, supply shelves plus menus plus bazar, compressed honest wording, live links Not stated plus ?v=130 assets on every page. Target bottoms within about 25 pixels at 1920 pixels pending browser pixel proof.
+727 passed with 0 failed. Browser residual on 1.2.9: column bottoms at about 20, 50, 105 plus 185 pixels above the divider from honest to brand. Brand plus supply gained true lines. Honest status compressed. Explore kept. Fractions 1.42, 0.44, 1.28 plus 1.18. Assertions cover brand estate lines, supply shelves plus menus plus bazar, compressed honest wording, live links Not stated plus ?v=130 assets on every page. Target bottoms within about 25 pixels at 1920 pixels pending browser pixel proof.

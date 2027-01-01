@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=130" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=130" in _h)
-check("home versioned assets", "assets/site.css?v=130" in home and "assets/site.js?v=130" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=130" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=131" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=131" in _h)
+check("home versioned assets", "assets/site.css?v=131" in home and "assets/site.js?v=131" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=131" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=130" in _h and "assets/site.js?v=130" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=131" in _h and "assets/site.js?v=131" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -253,7 +253,7 @@ for _m in ["Wooden fishing deck","Thatched kureghor hut","Bazar stalls with stri
     check(f"visit alt {_m}", _m in _vis)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v130 assets", "?v=130" in _h and "?v=126" not in _h)
+    check(f"{_p} v131 assets", "?v=131" in _h and "?v=126" not in _h)
 
 # footer gap fix 1.2.8 checks: measured spacing ceilings desktop and mobile
 check("audit-128 marker", "audit-128" in css)
@@ -270,7 +270,7 @@ check("legal mobile close", ".legal{margin-top:16px;padding-top:12px" in css)
 for _p in _allpages:
     _h=read(_p)
     check(f"{_p} footer present once", _h.count('<footer class="site">') == 1 and 'class="footgrid"' in _h and 'class="legal"' in _h)
-    check(f"{_p} v130 assets final", "?v=130" in _h and "?v=129" not in _h)
+    check(f"{_p} v131 assets final", "?v=131" in _h and "?v=130" not in _h)
 
 # footer balance fix 1.2.9 checks
 check("audit-129 marker", "audit-129" in css)
@@ -282,7 +282,7 @@ for _p in _allpages:
     _h=read(_p)
     check(f"{_p} honest status balanced content", "Self-sufficiency is a maturity target" in _h and "Owned by Hriduan with Fawzia as Director" in _h and "Land location: Not stated" in _h)
     check(f"{_p} footer balance classes", 'class="foot-explore"' in _h and 'class="foot-supply"' in _h and 'class="foot-honest"' in _h)
-    check(f"{_p} v130 assets final", "?v=130" in _h and "?v=129" not in _h)
+    check(f"{_p} v131 assets final", "?v=131" in _h and "?v=130" not in _h)
 
 # footer content balance 1.3.0 checks: bottoms within one line at desktop
 check("audit-130 marker", "audit-130" in css)
@@ -296,8 +296,21 @@ for _p in _allpages:
     check(f"{_p} supply shelves menus bazar", "farm produce planned for supershop shelves" in _h and "farm produce planned for restaurant menus" in _h and "Estate bazar" in _h and "right gate" in _h)
     check(f"{_p} supply live links not stated", _h.count("Live link: Not stated") >= 3)
     check(f"{_p} honest compressed", "Self-sufficiency is a maturity target.</p>" in _h and "Goods are planned for DailyBasket plus Saffron Dine through SwiftHaul" in _h and "across the first years of building" not in _h)
-    check(f"{_p} explore six links kept", _h.count('class="foot-explore"') == 1)
-    check(f"{_p} v130 assets final", "?v=130" in _h and "?v=129" not in _h)
+    check(f"{_p} explore eight links", _h.count('class="foot-explore"') == 1)
+    check(f"{_p} v131 assets final", "?v=131" in _h and "?v=130" not in _h)
+
+# footer explore length 1.3.1 checks
+check("audit-131 marker", "audit-131" in css)
+check("explore link spacing tightened for eight links", ".foot-explore li{margin:.18rem 0;line-height:1.42}" in css)
+check("explore mobile link spacing tight", ".foot-explore li{margin:.14rem 0}" in css)
+for _p in _allpages:
+    _h=read(_p); _pre="../" if "/" in _p else ""
+    _seg=_h[_h.index('class="foot-explore"'):_h.index('</ul>',_h.index('class="foot-explore"'))]
+    check(f"{_p} explore eight links exact", _seg.count("<li>") == 8)
+    check(f"{_p} explore orchards link", f'href="{_pre}estate/#orchards">Orchards</a>' in _seg)
+    check(f"{_p} explore bazar link", f'href="{_pre}visit/#bazar">Bazar</a>' in _seg)
+check("orchards anchor target exists", 'id="orchards"' in read("estate/index.html"))
+check("bazar anchor target exists", 'id="bazar"' in read("visit/index.html"))
 
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")

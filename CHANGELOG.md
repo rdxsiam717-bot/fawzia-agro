@@ -1,5 +1,12 @@
 # Changelog
 
+## Footer Explore length 1.3.1 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.3.0 measured column bottom gaps to the divider at brand about 20 pixels, Explore about 45 pixels, supply about 28 pixels plus honest about 28 pixels. Explore was the sole short column with a 25 to 28 pixel spread.
+- Explore gained two true header-anchor links, Orchards to the estate orchards anchor plus Bazar to the visit bazar anchor, on every page with correct relative paths. Both anchor targets verified in markup. Explore link spacing tightened slightly so eight links lengthen the column by about one line net instead of overshooting the other bottoms.
+- Mobile Explore stays two columns, now four tight rows. No other content changed. Dark plus light parity holds. Comma rule clean.
+- Asset links versioned with ?v=131 plus audit-131 marker. Suite grew to 727 checks with Explore link, anchor target plus spacing assertions.
+
 ## Footer content balance 1.3.0 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.2.9 confirmed tight gaps with legal row passing. Column bottoms were not aligned. Honest status ended about 20 pixels above the divider. Explore ended about 50 pixels above. Supply network ended about 105 pixels above. Brand ended about 185 pixels above. Left plus centre read empty while the right read dense.
