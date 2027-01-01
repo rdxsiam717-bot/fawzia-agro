@@ -46,7 +46,7 @@ for r in ROUTES:
     base = os.path.join(ROOT, r)
     for href in re.findall(r'href="([^"#]+)"', h):
         if href.startswith(("http", "mailto", "tel")): continue
-        target = os.path.normpath(os.path.join(base, href))
+        target = os.path.normpath(os.path.join(base, href.split("?")[0]))
         ok = os.path.isfile(target) or os.path.isfile(os.path.join(target, "index.html"))
         check(f"{r} link {href}", ok)
 check("unique titles", len(titles) == len(ROUTES))
@@ -123,6 +123,16 @@ for r in ROUTES:
 check("solar thumb in concept order", "thumb-solar.svg" in home)
 check("hero fetchpriority", 'fetchpriority="high"' in home)
 check("aspect ratio css", "aspect-ratio:1/1" in css and "aspect-ratio:370/174" in css)
-check("inner hero side by side", ".pagehero>.pagehero-photo{position:absolute" in css and "padding-right:min(47%" in css)
+check("inner hero grid columns", "section.pagehero.pagehero--split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)" in css)
+check("inner hero media fills column", ".pagehero-media>img.pagehero-photo{position:absolute;inset:0;width:100%;height:100%" in css and "object-fit:cover" in css)
+check("inner hero mobile stack", "@media(max-width:820px){section.pagehero.pagehero--split{grid-template-columns:minmax(0,1fr)" in css)
+for r in ROUTES[1:]:
+    _h = read(os.path.join(r, "index.html"))
+    check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
+    check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
+    check(f"{r} versioned css", "assets/site.css?v=121" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=121" in _h)
+check("home versioned assets", "assets/site.css?v=121" in home and "assets/site.js?v=121" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=121" in read("404.html"))
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

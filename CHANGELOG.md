@@ -1,5 +1,13 @@
 # Changelog
 
+## Inner hero grid fix 1.2.1 — 1 January 2027
+
+- Browser proof at 1920 pixels showed inner heroes still rendering photo left with empty space right after 1.2.0.
+- Live CSS and live estate HTML matched local files byte for byte, so propagation was ruled out.
+- Inner heroes rebuilt as an explicit two column grid with copy left and media right on all six inner routes.
+- Stylesheet and script links versioned with ?v=121 on every page so stale caches cannot hold old layout rules.
+- Suite grew to 391 checks with grid markup, column order and versioned asset assertions.
+
 ## Image identity pass 1.2.0 — 1 January 2027
 
 - Audited every concept image and every site image in IMAGE-AUDIT.md.
