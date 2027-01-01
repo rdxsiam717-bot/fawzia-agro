@@ -1,5 +1,12 @@
 # Changelog
 
+## Natural truck livery correction 1.5.0 — 2 January 2027
+
+- Correction applied. The SwiftHaul logo order meant vehicles carrying random SwiftHaul logos must carry the latest logo naturally. It never meant forcing a logo beside every SwiftHaul name.
+- Delivery truck image regenerated at 1920 by 960 native and served at 1920 by 960. The latest orange plus blue road S logo with SwiftHaul wordmark is painted as vehicle livery on the cargo panel with natural perspective, sunset lighting plus panel shading. The flat white pasted box is gone with the complete truck visible.
+- Every forced logo beside the SwiftHaul name is removed. Heading logos are gone. Footer logos are gone. Website logos never sit in the footer. SwiftHaul stays plain text with plain links outside the vehicle image. Both standalone logo asset files are deleted with zero forced references in shipped HTML plus CSS.
+- Footer level, heading baseline, network alignment, interconnected-only links plus Farzana Foundation naming stay retained. Assets versioned ?v=150 with audit-150 marker. Suite 1009 passed with 0 failed. Comma rule clean. Dark plus light parity holds.
+
 ## Network heading alignment 1.4.3 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.4.2 passed the SwiftHaul logo in both themes with the truck lockup crisp, the old green mark absent plus footer bottoms level. The 44 pixel logo lockup above the SwiftHaul heading pushed that heading plus copy lower than DailyBasket plus Saffron Dine headings in the same network row.

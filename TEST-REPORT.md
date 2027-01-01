@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 727 passed, 0 failed.
+`python3 tests/test_site.py` — 1009 passed, 0 failed at 1.5.0.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 

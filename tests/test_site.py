@@ -109,7 +109,7 @@ shutil.rmtree(_tmp, ignore_errors=True)
 import glob as _glob
 _imgs = sorted(_glob.glob(os.path.join(ROOT, "assets/img/*.svg")))
 check("image audit exists", os.path.isfile(os.path.join(ROOT, "IMAGE-AUDIT.md")))
-check("twenty two images ship with SwiftHaul logo variants", len([f for f in os.listdir(os.path.join(ROOT,"assets/img")) if f.endswith(".svg")]) == 22)
+check("twenty images ship with no forced logo variants", len([f for f in os.listdir(os.path.join(ROOT,"assets/img")) if f.endswith(".svg")]) == 20)
 for _f in _imgs:
     _t = open(_f, encoding="utf-8").read()
     check(f"image embedded {_f}", "data:image/jpeg;base64," in _t and 'viewBox=' in _t)
@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=143" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=143" in _h)
-check("home versioned assets", "assets/site.css?v=143" in home and "assets/site.js?v=143" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=143" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=150" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=150" in _h)
+check("home versioned assets", "assets/site.css?v=150" in home and "assets/site.js?v=150" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=150" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=143" in _h and "assets/site.js?v=143" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=150" in _h and "assets/site.js?v=150" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -179,7 +179,7 @@ check("produce rhythm chips", "Daily dairy and eggs" in _prod and "Weekly bazar 
 check("inner hero height balanced", "section.pagehero.pagehero--split{min-height:380px}" in css)
 check("banner whole truck position", ".banner-photo{aspect-ratio:700/350;object-position:8% center}" in css)
 check("contact hero truck position", 'img.pagehero-photo[src$="bazar-delivery.svg"]{object-position:12% center}' in css)
-for _f,_d in [("visit-gate.svg",'width="1100" height="550"'),("produce-pulses.svg",'width="960" height="480"'),("bazar-delivery.svg",'width="1200" height="600"'),("hero-estate.svg",'width="1280" height="1280"')]:
+for _f,_d in [("visit-gate.svg",'width="1100" height="550"'),("produce-pulses.svg",'width="960" height="480"'),("bazar-delivery.svg",'width="1920" height="960"'),("hero-estate.svg",'width="1280" height="1280"')]:
     _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
     check(f"{_f} new dims", _d in _s)
 check("pulses seamless alt", "flowing into green pulse crops" in home and "beside solar panels" not in home)
@@ -224,7 +224,7 @@ for _f in ["livestock-poultry-goats.svg","livestock-ducks-fish.svg","livestock-c
     check(f"{_f} exact 960x480 xlink slice", 'width="960" height="480"' in _s and "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
 
 # amendment 1.2.6 high-resolution imagery, no Bangladesh map
-for _f,_d in [("hero-estate.svg",'width="1280" height="1280"'),("bazar-delivery.svg",'width="1200" height="600"'),("visit-gate.svg",'width="1100" height="550"'),("thumb-solar.svg",'width="480" height="480"')]:
+for _f,_d in [("hero-estate.svg",'width="1280" height="1280"'),("bazar-delivery.svg",'width="1920" height="960"'),("visit-gate.svg",'width="1100" height="550"'),("thumb-solar.svg",'width="480" height="480"')]:
     _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
     check(f"{_f} retina dims", _d in _s)
 for _p in _allpages:
@@ -253,7 +253,7 @@ for _m in ["Wooden fishing deck","Thatched kureghor hut","Bazar stalls with stri
     check(f"visit alt {_m}", _m in _vis)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v143 assets", "?v=143" in _h and "?v=126" not in _h)
+    check(f"{_p} v150 assets", "?v=150" in _h and "?v=126" not in _h)
 
 # footer gap fix 1.2.8 checks: measured spacing ceilings desktop and mobile
 check("audit-128 marker", "audit-128" in css)
@@ -270,7 +270,7 @@ check("legal mobile close", ".legal{margin-top:16px;padding-top:12px" in css)
 for _p in _allpages:
     _h=read(_p)
     check(f"{_p} footer present once", _h.count('<footer class="site">') == 1 and 'class="footgrid"' in _h and 'class="legal"' in _h)
-    check(f"{_p} v143 assets final", "?v=143" in _h and "?v=130" not in _h)
+    check(f"{_p} v150 assets final", "?v=150" in _h and "?v=130" not in _h)
 
 # footer balance fix 1.2.9 checks
 check("audit-129 marker", "audit-129" in css)
@@ -282,7 +282,7 @@ for _p in _allpages:
     _h=read(_p)
     check(f"{_p} honest status balanced content", "Self-sufficiency is a maturity target" in _h and "Owned by Hriduan with Fawzia as Director" in _h and "Land location: Not stated" in _h)
     check(f"{_p} footer balance classes", 'class="foot-explore"' in _h and 'class="foot-supply"' in _h and 'class="foot-honest"' in _h)
-    check(f"{_p} v143 assets final", "?v=143" in _h and "?v=130" not in _h)
+    check(f"{_p} v150 assets final", "?v=150" in _h and "?v=130" not in _h)
 
 # footer content balance 1.3.0 checks: bottoms within one line at desktop
 check("audit-130 marker", "audit-130" in css)
@@ -297,7 +297,7 @@ for _p in _allpages:
     check(f"{_p} supply verified sister links", _h.count("https://hriduan-workspace.github.io/dailybasket/") >= 1 and _h.count("https://hriduan-workspace.github.io/saffron-dine/") >= 1 and _h.count("https://hriduan-workspace.github.io/swifthaul/") >= 1)
     check(f"{_p} honest compressed", "Self-sufficiency is a maturity target.</p>" in _h and "Connected charity:" in _h and "Farzana Foundation</a> under the Omor Consortium umbrella" in _h and "across the first years of building" not in _h)
     check(f"{_p} explore seven links", _h.count('class="foot-explore"') == 1)
-    check(f"{_p} v143 assets final", "?v=143" in _h and "?v=130" not in _h)
+    check(f"{_p} v150 assets final", "?v=150" in _h and "?v=130" not in _h)
 
 # footer explore length 1.3.1 checks
 check("audit-131 marker", "audit-131" in css)
@@ -318,11 +318,11 @@ check("explore seven link spacing level", ".foot-explore li{margin:.18rem 0;line
 check("explore mobile seven rows adjust", ".foot-explore li:last-child{grid-column:1/-1}" in css)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v143 assets final", "?v=143" in _h and "?v=131" not in _h)
+    check(f"{_p} v150 assets final", "?v=150" in _h and "?v=131" not in _h)
 
 # interconnected network 1.4.0 checks
 check("audit-140 marker", "audit-140" in css)
-check("audit-142 marker", "audit-142" in css)
+check("audit-142 forced logo marker removed", "audit-142" not in css and "audit-143" not in css)
 _allowed_ext={"https://hriduan-workspace.github.io/fawzia-agro/","https://hriduan-workspace.github.io/dailybasket/","https://hriduan-workspace.github.io/saffron-dine/","https://hriduan-workspace.github.io/swifthaul/","https://hriduan-workspace.github.io/community-complex/","https://hriduan-workspace.github.io/omor-consortium/","https://hriduan-workspace.github.io/farzana-foundation/"}
 import re as _re
 for _p in _allpages:
@@ -353,30 +353,30 @@ for _p in _allpages:
     if _p != "404.html":
         check(f"{_p} netmore photographic cards", _h.count('class="grid3 netmore"')==1 and "BijliBondhu Smart Farm" in _h and "Separate project" in _h and "Central hub" in _h)
         check(f"{_p} footer farzana linked", 'Connected charity: <a href="https://hriduan-workspace.github.io/farzana-foundation/">Farzana Foundation</a>' in _h)
-        check(f"{_p} v143 no v142", "?v=143" in _h and "?v=142" not in _h)
+        check(f"{_p} v150 no v143", "?v=150" in _h and "?v=143" not in _h)
 check("solar flow note home", "Solar plus greenhouses" in home and "BijliBondhu flow" in home)
 check("orchard flow links", "DailyBasket flow" in read("estate/index.html") and "Saffron Dine flow" in read("estate/index.html"))
 
-# SwiftHaul logo 1.4.2 plus heading alignment 1.4.3 checks
+# Natural truck livery correction 1.5.0 checks
 PAGES=["index.html"]+[os.path.join(r,"index.html") for r in ROUTES[1:]]
 for _p in PAGES:
     _h=read(_p)
-    check(f"{_p} swifthaul logo dark variant", "swifthaul-logo-dark.svg" in _h)
-    check(f"{_p} swifthaul logo light variant", "swifthaul-logo-light.svg" in _h)
-    check(f"{_p} swifthaul logo alt label", 'aria-label="SwiftHaul logo"' in _h)
-    check(f"{_p} swifthaul heading inline logo", '<h3 class="swhead"><span class="swlogo swlogo-inline"' in _h)
-    check(f"{_p} no standalone swlogo above heading", '<span class="swlogo" role="img"' not in _h)
-    check(f"{_p} footer swlogo unchanged", 'class="swlogo swlogo-small"' in _h)
-check("visit delivery heading inline logo", _h.count('<h3 class="swhead">')>=0 and read("visit/index.html").count('<h3 class="swhead">')==2)
-check("audit-143 marker", "audit-143" in css)
-check("swhead flex baseline row", ".card .body h3{display:flex;align-items:center;min-height:34px}" in css and ".card .body h3.swhead{gap:.55rem" in css)
-check("swlogo inline 34px", ".swlogo-inline{width:34px;height:34px" in css)
-check("swlogo theme toggle dark", '[data-theme="dark"] .swlogo-light{display:none!important}' in css)
-check("swlogo theme toggle light", '[data-theme="light"] .swlogo-dark{display:none!important}' in css)
-check("swlogo footer 18px", ".swlogo-small{width:18px;height:18px" in css)
-check("swifthaul logo dark asset exists", os.path.getsize(os.path.join(ROOT,"assets/img/swifthaul-logo-dark.svg"))>10000)
-check("swifthaul logo light asset exists", os.path.getsize(os.path.join(ROOT,"assets/img/swifthaul-logo-light.svg"))>10000)
-check("old swifthaul mark filename zero", "swifthaul-old" not in "".join(read(_p) for _p in PAGES))
+    check(f"{_p} no forced swifthaul logo asset", "swifthaul-logo-" not in _h)
+    check(f"{_p} no swlogo markup", "swlogo" not in _h and "swhead" not in _h)
+    check(f"{_p} no swifthaul logo label", 'aria-label="SwiftHaul logo"' not in _h)
+    check(f"{_p} plain swifthaul heading", "<h3>SwiftHaul distribution</h3>" in _h)
+    _foot=_h[_h.index("<footer"):]
+    check(f"{_p} no footer website logo", "<img" not in _foot)
+    check(f"{_p} plain footer swifthaul link", '>SwiftHaul</a> — distribution partner' in _h)
+check("visit plain delivery headings", read("visit/index.html").count("<h3>SwiftHaul distribution</h3>")==1 and read("visit/index.html").count("<h3>SwiftHaul at the right gate</h3>")==1)
+check("audit-150 marker", "audit-150" in css)
+check("card heading baseline row", ".card .body h3{display:flex;align-items:center;min-height:34px}" in css)
+check("no swlogo css", "swlogo" not in css and "swhead" not in css)
+check("swifthaul logo dark asset deleted", not os.path.exists(os.path.join(ROOT,"assets/img/swifthaul-logo-dark.svg")))
+check("swifthaul logo light asset deleted", not os.path.exists(os.path.join(ROOT,"assets/img/swifthaul-logo-light.svg")))
+_truck=open(os.path.join(ROOT,"assets/img/bazar-delivery.svg"),encoding="utf-8").read()
+check("truck image 1920x960 natural livery", 'width="1920" height="960"' in _truck and 'viewBox="0 0 1920 960"' in _truck and "xlink:href=" in _truck)
+check("truck image retina weight sane", 300000 < os.path.getsize(os.path.join(ROOT,"assets/img/bazar-delivery.svg")) < 500000)
 
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")

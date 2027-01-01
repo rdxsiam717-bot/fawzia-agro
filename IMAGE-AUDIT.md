@@ -79,3 +79,7 @@ Dairy shed, fish harvest, solar greenhouse and packing shed generated exact subj
 ## SwiftHaul logo 1.4.2
 
 Latest approved SwiftHaul logo from its live site ships in dark and light variants. The delivery truck photograph now carries the approved logo and wordmark, with the old green mark removed.
+
+## Natural truck livery correction 1.5.0
+
+Delivery truck regenerated at 1920 by 960 native and served at 1920 by 960 inside bazar-delivery.svg. Latest SwiftHaul logo plus wordmark sit as painted vehicle livery on the cargo panel with natural perspective plus sunset shading. No flat white box remains. Standalone SwiftHaul logo assets are deleted with zero forced logo references in shipped HTML plus CSS.

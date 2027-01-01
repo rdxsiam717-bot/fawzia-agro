@@ -92,3 +92,7 @@ Logo lockup sits above every SwiftHaul card heading at 44 by 44 pixels and inlin
 ## Network heading alignment 1.4.3
 
 SwiftHaul logo moved from a 44 pixel lockup above the heading to a 34 pixel inline mark left of the heading text inside the heading. Every card heading uses one flex row with 34 pixel minimum height plus centred alignment, so DailyBasket, Saffron Dine plus SwiftHaul headings share one baseline at desktop width. Mobile stacks cards in one column with the same inline heading. Footer logo plus footer level unchanged.
+
+## Natural truck livery correction 1.5.0
+
+SwiftHaul headings return to plain text on every page. Footer supply line returns to a plain SwiftHaul link with no website logo in the footer. Card headings keep the shared flex baseline row. Network links plus pills keep bottom alignment. Mobile stacks network cards in one column with plain headings plus tight footer rows.
