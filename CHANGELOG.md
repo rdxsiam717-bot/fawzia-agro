@@ -1,5 +1,12 @@
 # Changelog
 
+## Footer gap fix 1.2.8 — 2 January 2027
+
+- Hriduan reported too much gap in the footer in desktop view plus mobile view. Diagnosis measured stacked spacing. Desktop section padding plus footer margin gave about 105 pixels above the footer. Footer top padding was about 44 pixels. Legal divider to legal text was about 54 pixels. Default paragraph margins added about 17 pixels inside columns. Mobile stacked columns carried 20.8 pixel gaps with 35 pixel top padding plus 38 pixel bottom padding.
+- Footer tightened professionally. Section to footer space is now capped at 32 pixels desktop plus 20 pixels mobile. Footer margin is capped at 32 pixels desktop plus 20 pixels mobile. Top padding is capped at 36 pixels desktop plus 24 pixels mobile. Bottom padding is 18 pixels desktop plus 16 pixels mobile before the safe area inset.
+- Column balance improved with wider supply network space plus narrower explore space. Column gap is capped at 28 pixels. Row gap is 20 pixels desktop plus 18 pixels tablet plus 16 pixels mobile. Heading paragraph plus list margins are reset tight. Legal row sits 20 pixels below columns desktop plus 16 pixels mobile with 14 or 12 pixels padding above its text.
+- Asset links versioned with ?v=128 plus audit-128 marker. Suite grew to 609 checks with footer spacing ceilings at every breakpoint. Dark plus light parity holds through shared tokens. Phone retest remains the final check because this browser cannot resize to phone width.
+
 ## Fix 1.2.7 — 2 January 2027
 
 - Browser verdict on live 1.2.6 passed produce, livestock, footer, hero sharpness plus tightened soil gap. Remaining faults were card subject mismatch, staggered tag pills plus airy soil tiles.
