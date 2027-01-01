@@ -1,5 +1,14 @@
 # Changelog
 
+## Polish fix 1.2.3 — 2 January 2027
+
+- Browser pixel check at 1920 pixels passed for home, estate and produce in both themes.
+- Soil first panel balanced with a four step soil and feed loop covering orchard floor, compost yard, biogas slurry and measured inputs. Panels now use flex column layout so the pair ends evenly with no empty lower half.
+- Produce hero vegetable image replaced with a generated 1024 by 512 exact-subject image shipped at 880 by 440. The approved concept card crop was too small to extract sharper, so generation matched gourds left, tomatoes centre, brinjals right and leafy greens throughout.
+- Remaining concept imagery recompressed without visible loss so total site weight stays under the 500 KB budget at 475,031 bytes.
+- Asset links versioned with ?v=123. Suite grew to 425 checks.
+- Narrow 390 pixel rendering remains unverified by pixels because the browser offered no viewport resize control. CSS stacking rules stay in place and are test checked.
+
 ## Full section audit 1.2.2 — 1 January 2027
 
 - Every section audited at mobile, tablet, laptop, PC and TV widths by CSS rule analysis. Record in SECTION-AUDIT.md.

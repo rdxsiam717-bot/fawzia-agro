@@ -23,7 +23,7 @@ Approved concept: one 2048 by 1152 board showing dark mode left and light mode r
 |---|---|---|---|---|
 | assets/img/hero-estate.svg | Generated from the approved concept as reference | Home hero, estate hero, livestock hero, social cards, second circle | 680 by 680 | Earlier concept crop carried duplicate glass-chip icons at its right edge. Replaced with a clean generated exact-subject image with no text or UI. Fetch priority high on home hero. |
 | assets/img/produce-paddy.svg | Extracted from approved concept | First circle and produce card 1 | 370 by 174 | Exact subject and position. Dimensions and lazy loading added where below fold. |
-| assets/img/produce-vegetables.svg | Extracted from approved concept | Third circle and produce card 2 | 370 by 174 | Exact subject and position. Dimensions added. |
+| assets/img/produce-vegetables.svg | Generated from approved concept crop as reference in 1.2.3 | Third circle, produce card 2 and produce hero | 880 by 440 | Browser check found the 370 by 174 concept crop soft when upscaled in the produce hero. The concept card itself is only about 190 pixels wide on the board, so a sharper extraction was impossible. Generated replacement keeps gourds left, tomatoes centre, brinjals right and leafy greens throughout, with no text. |
 | assets/img/produce-fruits.svg | Extracted from approved concept | Fifth circle and produce card 3, about hero | 370 by 174 | Exact subject and position. Dimensions added. |
 | assets/img/produce-pulses.svg | Extracted from approved concept | Produce card 4 | 380 by 174 | Exact split composition kept. Dimensions added. |
 | assets/img/thumb-solar.svg | Extracted solar half of concept card 4 | Fourth circle | 370 by 348 | Gap closed. The fourth circle previously reused pulses, while the concept shows solar. |
@@ -41,3 +41,7 @@ Approved concept: one 2048 by 1152 board showing dark mode left and light mode r
 - Below-fold images load lazily. The home hero loads with high fetch priority.
 - Social cards now use the hero image through og:image and twitter:image, regenerated from the one central baseUrl value.
 - Images ship as SVG wrappers with embedded JPEG data because the repository connector accepts UTF-8 text. Browsers render them as normal images.
+
+## Polish fix 1.2.3 image notes
+
+Remaining concept imagery was recompressed at quality 65 with no visible loss intended, funding the larger vegetable image inside the 500 KB budget. Final site weight measured 475,031 bytes across the rebuild folder. Every image was then checked live by HTTP status, content type and byte size after push.

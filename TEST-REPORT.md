@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 414 passed, 0 failed.
+`python3 tests/test_site.py` — 425 passed, 0 failed.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 
@@ -46,3 +46,7 @@ Browser verification at 1920 by 959 showed the 1.2.0 absolute photo rule not pro
 ## Full section audit 1.2.2
 
 SECTION-AUDIT.md records header, hero, stat band, produce cards, bazar banner, sustainability and visit panels, inner sections, footer, search dialog and theme toggle at 390, 768, 1280, 1920 and 2560 pixel widths. Fixes cover laptop header crowding, mobile header folding, fractional grid overflow, banner photo stretch, dialog bounds and table scroll containment. Suite result 414 passed with 0 failed, including overflow and positioning assertions. Pixel proof stays with the parent browser pass on home, estate and produce at wide and narrow widths.
+
+## Polish fix 1.2.3
+
+Browser verification at 1920 by 959 passed for estate and produce inner heroes side by side in light and dark modes. Home header, hero, stat band, produce cards, bazar banner and footer rendered with no cut-off or overlap. Two minor notes were fixed in 1.2.3. The Soil first panel gained a four step soil and feed loop plus flex panel balancing. The produce vegetable image was regenerated at 1024 by 512 from the approved concept subject and shipped at 880 by 440, replacing the soft 370 by 174 crop. Suite result 425 passed with 0 failed. Site weight measured 475,031 bytes, under the 500 KB budget. Local serving returned 200 for all seven routes, sitemap, robots, versioned CSS and JavaScript and every image asset. Narrow 390 pixel rendering could not be pixel tested because the browser had no viewport resize control. That gap is stated plainly rather than claimed as passed.

@@ -122,7 +122,7 @@ for r in ROUTES:
     check(f"{r} og image", 'property="og:image"' in _h and "hero-estate.svg" in _h)
 check("solar thumb in concept order", "thumb-solar.svg" in home)
 check("hero fetchpriority", 'fetchpriority="high"' in home)
-check("aspect ratio css", "aspect-ratio:1/1" in css and "aspect-ratio:370/174" in css)
+check("aspect ratio css", "aspect-ratio:1/1" in css and "aspect-ratio:880/440" in css)
 check("inner hero grid columns", "section.pagehero.pagehero--split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)" in css)
 check("inner hero media fills column", ".pagehero-media>img.pagehero-photo{position:absolute;inset:0;width:100%;height:100%" in css and "object-fit:cover" in css)
 check("inner hero mobile stack", "@media(max-width:820px){section.pagehero.pagehero--split{grid-template-columns:minmax(0,1fr)" in css)
@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=122" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=122" in _h)
-check("home versioned assets", "assets/site.css?v=122" in home and "assets/site.js?v=122" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=122" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=123" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=123" in _h)
+check("home versioned assets", "assets/site.css?v=123" in home and "assets/site.js?v=123" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=123" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,6 +155,21 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=122" in _h and "assets/site.js?v=122" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=123" in _h and "assets/site.js?v=123" in _h)
+
+# polish 1.2.3 checks
+check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
+for _m in ["Orchard floor","Compost yard","Biogas slurry","Measured inputs"]:
+    check(f"soil loop {_m}", _m in home)
+check("soil loop css grid", ".soilloop{list-style:none" in css and "grid-template-columns:repeat(2,minmax(0,1fr))" in css)
+check("panel flex balance", ".panel{display:flex;flex-direction:column}" in css and ".soilnote{margin-top:auto" in css)
+check("audit-123 marker", "audit-123" in css)
+_prod = read("produce/index.html")
+check("produce hero hires dims", 'width="880" height="440"' in _prod and "produce-vegetables.svg" in _prod)
+_veg = open(os.path.join(ROOT,"assets/img/produce-vegetables.svg"),encoding="utf-8").read()
+check("veg svg 880x440", 'width="880" height="440"' in _veg and 'viewBox="0 0 880 440"' in _veg)
+_total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
+print(f"site weight bytes: {_total}")
+check("site weight under 500KB", _total < 500000)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
