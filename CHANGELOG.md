@@ -1,5 +1,14 @@
 # Changelog
 
+## Fix 1.2.7 — 2 January 2027
+
+- Browser verdict on live 1.2.6 passed produce, livestock, footer, hero sharpness plus tightened soil gap. Remaining faults were card subject mismatch, staggered tag pills plus airy soil tiles.
+- Five new exact high-resolution photographs generated at 1920 by 960 native and shipped retina 960 by 480 baseline JPEG inside slice SVG wrappers. Estate cards show the aerial entrance road with six ponds three each side plus papaya banks, and the three-storey triplex home with ground floor office, gardens plus dwarf fruit. Orchard mangoes kept.
+- Visit cards show a wooden fishing deck with shaded sitting setup, rods plus ducks, a thatched kureghor hut with meeting table plus cushions in the garden, and bazar stalls with striped canopies laden with farm produce. Image reuse across pages reduced.
+- Tag pills pinned to card bottoms through flex column cards with equal heights on every page, ending staggered pills on estate plus livestock.
+- Soil loop tiles tightened with smaller padding, gap plus line height for a denser balanced panel.
+- Asset links versioned with ?v=127 plus audit-127 marker. Sixteen photographic images ship. Site weight stated honestly under a 2.6 MB retina budget with lazy loading below the fold. No Bangladesh map is used anywhere.
+
 ## Fix 1.2.6 — 2 January 2027
 
 - Browser verdict on live 1.2.5 found abstract flat shapes still on the four produce page cards. Root cause was inline SVG illustrations in produce, estate, livestock plus visit card markup. The photographic correction in 1.2.5 had reached homepage cards only.

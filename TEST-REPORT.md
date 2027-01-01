@@ -62,3 +62,7 @@ Browser verification of live 1.2.3 at 1920 pixels passed the Soil first panel. F
 ## 1.2.6
 
 534 passed with 0 failed. New checks assert no abstract card art or 400 by 200 placeholders on any page, only logo inline SVG per page, produce page photographic files matching home, estate plus livestock plus visit photographic cards, livestock image dimensions with xlink slice, soil gap tightening plus audit-126 versioning. Contrast 5.42 to 18.09. Weight under the honest 850 KB photographic budget.
+
+## 1.2.7
+
+582 passed with 0 failed. New checks assert audit-127 versioning on every page, flex equal-height cards, bottom-pinned tag pills, stretched grids, tighter soil tiles, exact estate plus visit subject files with retina 960 by 480 xlink slice wrappers, descriptive alt subjects plus reduced image reuse counts. Contrast 5.42 to 18.09. Sixteen photographic images. Weight under the honest 2.6 MB retina budget with lazy loading below the fold.

@@ -109,7 +109,7 @@ shutil.rmtree(_tmp, ignore_errors=True)
 import glob as _glob
 _imgs = sorted(_glob.glob(os.path.join(ROOT, "assets/img/*.svg")))
 check("image audit exists", os.path.isfile(os.path.join(ROOT, "IMAGE-AUDIT.md")))
-check("eleven photographic images ship", len(_imgs) == 11)
+check("sixteen photographic images ship", len(_imgs) == 16)
 for _f in _imgs:
     _t = open(_f, encoding="utf-8").read()
     check(f"image embedded {_f}", "data:image/jpeg;base64," in _t and 'viewBox=' in _t)
@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=126" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=126" in _h)
-check("home versioned assets", "assets/site.css?v=126" in home and "assets/site.js?v=126" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=126" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=127" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=127" in _h)
+check("home versioned assets", "assets/site.css?v=127" in home and "assets/site.js?v=127" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=127" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=126" in _h and "assets/site.js?v=126" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=127" in _h and "assets/site.js?v=127" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -213,9 +213,9 @@ for _p in _allpages:
 for _f in ["produce-paddy.svg","produce-vegetables.svg","produce-fruits.svg","produce-pulses.svg"]:
     check(f"produce page photographic {_f}", f'src="../assets/img/{_f}"' in _prod)
     check(f"home photographic {_f}", f'src="assets/img/{_f}"' in home)
-for _page,_files in [("estate",["hero-estate.svg","visit-gate.svg","produce-fruits.svg"]),
+for _page,_files in [("estate",["estate-ponds.svg","estate-triplex.svg","produce-fruits.svg"]),
                      ("livestock",["livestock-poultry-goats.svg","livestock-ducks-fish.svg","livestock-cattle-buffalo.svg"]),
-                     ("visit",["hero-estate.svg","visit-gate.svg","bazar-delivery.svg"])]:
+                     ("visit",["visit-pond-deck.svg","visit-kureghor.svg","visit-bazar.svg"])]:
     _h=read(os.path.join(_page,"index.html"))
     for _f in _files:
         check(f"{_page} photographic card {_f}", f'src="../assets/img/{_f}"' in _h)
@@ -230,8 +230,33 @@ for _f,_d in [("hero-estate.svg",'width="1280" height="1280"'),("bazar-delivery.
 for _p in _allpages:
     _h=read(_p).lower()
     check(f"{_p} no bangladesh map", "bangladesh map" not in _h and "bd-map" not in _h)
+# fix 1.2.7 checks: exact subjects, pinned pills, tighter soil tiles
+check("audit-127 marker", "audit-127" in css)
+check("card flex equal height", ".card{display:flex;flex-direction:column;height:100%}" in css)
+check("card body flex fills", ".card .body{display:flex;flex-direction:column;flex:1 1 auto}" in css)
+check("tag pill pinned bottom", ".card .tag{margin-top:auto;align-self:flex-start}" in css)
+check("grids stretch equal cards", ".grid3,.grid4,.grid2{align-items:stretch}" in css)
+check("soil tiles tighter", ".soilloop li{padding:.62rem .78rem}" in css and ".soilloop{gap:.55rem}" in css)
+_est=read("estate/index.html"); _vis=read("visit/index.html")
+for _f in ["estate-ponds.svg","estate-triplex.svg"]:
+    check(f"estate exact subject {_f}", f'src="../assets/img/{_f}"' in _est)
+for _f in ["visit-pond-deck.svg","visit-kureghor.svg","visit-bazar.svg"]:
+    check(f"visit exact subject {_f}", f'src="../assets/img/{_f}"' in _vis)
+check("estate no reused hero gate cards", _est.count("hero-estate.svg") == 3 and _est.count("visit-gate.svg") == 0)
+check("visit no reused hero gate bazar cards", _vis.count("hero-estate.svg") == 2 and _vis.count("visit-gate.svg") == 1 and _vis.count("bazar-delivery.svg") == 0)
+for _f in ["estate-ponds.svg","estate-triplex.svg","visit-pond-deck.svg","visit-kureghor.svg","visit-bazar.svg"]:
+    _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
+    check(f"{_f} retina 960x480 xlink slice", 'width="960" height="480"' in _s and 'viewBox="0 0 960 480"' in _s and "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
+for _m in ["six ponds, three on each side","Three-storey triplex home"]:
+    check(f"estate alt {_m}", _m in _est)
+for _m in ["Wooden fishing deck","Thatched kureghor hut","Bazar stalls with striped canopies"]:
+    check(f"visit alt {_m}", _m in _vis)
+for _p in _allpages:
+    _h=read(_p)
+    check(f"{_p} v127 assets", "?v=127" in _h and "?v=126" not in _h)
+
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")
-check("site weight under 1.9MB retina imagery budget", _total < 1900000)
+check("site weight under 2.6MB retina imagery budget", _total < 2600000)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

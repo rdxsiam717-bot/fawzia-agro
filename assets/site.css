@@ -222,3 +222,13 @@ footer.site a,footer.site li,footer.site p{overflow-wrap:anywhere}
 .soilloop li{display:flex;flex-direction:column;justify-content:center}
 .soilnote{margin-top:1rem}
 .card .art img{object-fit:cover}
+
+/* fix 1.2.7 audit-127: exact card subjects, pills pinned, tighter soil tiles */
+.grid3,.grid4,.grid2{align-items:stretch}
+.card{display:flex;flex-direction:column;height:100%}
+.card .body{display:flex;flex-direction:column;flex:1 1 auto}
+.card .tag{margin-top:auto;align-self:flex-start}
+.card .body p{margin-bottom:.9rem}
+.soilloop{gap:.55rem}
+.soilloop li{padding:.62rem .78rem}
+.soilloop span{font-size:.87rem;line-height:1.38;margin-top:.12rem}

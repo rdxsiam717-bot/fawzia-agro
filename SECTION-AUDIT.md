@@ -54,3 +54,7 @@ Footer safe-area padding, wrapping legal row and phone legal stack added. Card a
 ## 1.2.6 card audit
 
 Every card on every route checked. Produce, estate, livestock plus visit cards are photographic edge-to-edge with cover fitting in both themes. Soil loop stretches inside its panel so the bottom line follows without an empty gap.
+
+## 1.2.7 pill plus soil audit
+
+Cards on every page use flex column layout with full height inside stretched grids. Card bodies flex to fill, tag pills carry margin-top auto with start alignment, so pills share one bottom line per row regardless of copy length. Soil loop tiles use tighter padding, gap plus line height while keeping the stretched panel balance from 1.2.6.
