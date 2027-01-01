@@ -35,7 +35,7 @@ The test suite covers routes, link resolution, contrast in both themes, heading 
 
 ## Deployment boundary
 
-Push and GitHub Pages verification were authorised for this rebuild update only on 1 January 2027. The rebuild is pushed to the main branch. The Pages address still returned 404 at last check because Pages is not enabled in repository settings yet. One settings step remains: Settings, then Pages, then Deploy from a branch, then main with root folder, then Save. Later updates need fresh approval. No custom domain, no DNS change and no CNAME file in this update.
+Push and GitHub Pages verification were authorised for this rebuild update only on 1 January 2027. The rebuild is pushed to the main branch and the Pages address is verified live at https://rdxsiam717-bot.github.io/fawzia-agro/ with every route and image returning 200. Later updates need fresh approval. No custom domain, no DNS change and no CNAME file in this update.
 
 ## Interlinks
 
@@ -43,4 +43,4 @@ The network footer names DailyBasket as supershop supply partner, Saffron Dine a
 
 ## Performance budget
 
-Total site weight stays under 500 KB with no web fonts and no external requests. Illustrations are inline SVG drawn for this design.
+Total site weight stays under 500 KB with no web fonts and no external requests. Concept imagery ships as SVG wrappers with embedded JPEG data. See IMAGE-AUDIT.md for the exact image inventory.

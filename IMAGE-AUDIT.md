@@ -1,0 +1,43 @@
+# Fawzia Agro image audit — Emerald Campus, 1 January 2027
+
+Approved concept: one 2048 by 1152 board showing dark mode left and light mode right with identical layout. Every photographic slot below was checked against that board for subject, composition, palette, position and proportions.
+
+## Concept image inventory
+
+| Concept slot | Subject and composition | Palette | Position and proportion |
+|---|---|---|---|
+| Hero photograph | Aerial estate with patchwork fields above, reflective pond centre, orchard rows lower left, solar array and barn lower right | Emerald, lime, teal and amber sunset | Right half of hero card, near square |
+| Five overlapping circles | Paddy, pond estate, vegetables, solar panel, mango in that order | Green with amber fruit accent | Under hero checks, equal circles |
+| Produce card 1 | Dense green paddy field | Lime green | First card, wide rectangle |
+| Produce card 2 | Mixed fresh vegetables with tomato and brinjal | Green, red and purple | Second card, wide rectangle |
+| Produce card 3 | Two ripe mangoes among leaves | Amber, rose and green | Third card, wide rectangle |
+| Produce card 4 | Yellow mustard flowers beside solar panel and greens | Yellow, navy and green | Fourth card, wide split rectangle |
+| Bazar banner | White SwiftHaul truck beside crop rows at sunset | Emerald, lime and amber | Right side of wide banner |
+| Visit panel | Estate gate opening to pond and trees with signboard | Deep green and warm path | Right or lower part of visit panel |
+| Brand mark | Two-leaf sprout beside Fawzia Agro wordmark | Emerald and lime | Header and footer, square mark |
+| Inner page bands | Concept has homepage only, so inner heroes reuse the same approved imagery family | Emerald Campus palette | Right side of each page hero |
+
+## Site image audit and fixes in pass 1.2.0
+
+| File | Source | Used at | Intrinsic size | Finding and fix |
+|---|---|---|---|---|
+| assets/img/hero-estate.svg | Generated from the approved concept as reference | Home hero, estate hero, livestock hero, social cards, second circle | 680 by 680 | Earlier concept crop carried duplicate glass-chip icons at its right edge. Replaced with a clean generated exact-subject image with no text or UI. Fetch priority high on home hero. |
+| assets/img/produce-paddy.svg | Extracted from approved concept | First circle and produce card 1 | 370 by 174 | Exact subject and position. Dimensions and lazy loading added where below fold. |
+| assets/img/produce-vegetables.svg | Extracted from approved concept | Third circle and produce card 2 | 370 by 174 | Exact subject and position. Dimensions added. |
+| assets/img/produce-fruits.svg | Extracted from approved concept | Fifth circle and produce card 3, about hero | 370 by 174 | Exact subject and position. Dimensions added. |
+| assets/img/produce-pulses.svg | Extracted from approved concept | Produce card 4 | 380 by 174 | Exact split composition kept. Dimensions added. |
+| assets/img/thumb-solar.svg | Extracted solar half of concept card 4 | Fourth circle | 370 by 348 | Gap closed. The fourth circle previously reused pulses, while the concept shows solar. |
+| assets/img/bazar-delivery.svg | Extracted from approved concept | Bazar banner and contact hero | 586 by 208 | Exact truck, crop rows and sunset. Dimensions and lazy loading kept. |
+| assets/img/visit-gate.svg | Extracted from approved concept | Visit panel and visit hero | 406 by 194 | Exact gate, pond and signboard. Dimensions and lazy loading kept. |
+| assets/favicon.svg plus inline logo | Drawn leaf mark in brand palette | Browser icon, header and footer | 48 by 48 viewBox | Consistent premium identity in both themes. Soft emerald shadow added. |
+
+## Brand identity rules applied
+
+- Dark mode stays emerald, teal and graphite with lime and amber accents.
+- Light mode stays mint, ivory and teal with identical content and module order.
+- Rounded premium cards, pill buttons, leaf logo and the same image positions hold across every page.
+- Every content image carries descriptive alt text. Decorative circles sit inside an aria-hidden group with empty alt text.
+- Every image carries width and height plus CSS aspect ratio, so layout does not shift while loading.
+- Below-fold images load lazily. The home hero loads with high fetch priority.
+- Social cards now use the hero image through og:image and twitter:image, regenerated from the one central baseUrl value.
+- Images ship as SVG wrappers with embedded JPEG data because the repository connector accepts UTF-8 text. Browsers render them as normal images.

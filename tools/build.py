@@ -24,6 +24,8 @@ def main(root=ROOT):
         url = base + route
         new = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r"\g<1>" + url + r"\g<2>", html)
         new = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>" + url + r"\g<2>", new)
+        new = re.sub(r'(<meta property="og:image" content=")[^"]*(")', r"\g<1>" + base + r"/assets/img/hero-estate.svg\g<2>", new)
+        new = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', r"\g<1>" + base + r"/assets/img/hero-estate.svg\g<2>", new)
         new = re.sub(r'("url":\s*")[^"]*(")', r"\g<1>" + url + r"\g<2>", new, count=1)
         if new != html:
             open(path, "w", encoding="utf-8").write(new); changed += 1
@@ -33,6 +35,8 @@ def main(root=ROOT):
         html = open(p404, encoding="utf-8").read()
         new = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r"\g<1>" + base + r"/\g<2>", html)
         new = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>" + base + r"/\g<2>", new)
+        new = re.sub(r'(<meta property="og:image" content=")[^"]*(")', r"\g<1>" + base + r"/assets/img/hero-estate.svg\g<2>", new)
+        new = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', r"\g<1>" + base + r"/assets/img/hero-estate.svg\g<2>", new)
         new = re.sub(r'("url":\s*")[^"]*(")', r"\g<1>" + base + r"/\g<2>", new, count=1)
         if new != html:
             open(p404, "w", encoding="utf-8").write(new); changed += 1

@@ -1,5 +1,14 @@
 # Changelog
 
+## Image identity pass 1.2.0 — 1 January 2027
+
+- Audited every concept image and every site image in IMAGE-AUDIT.md.
+- Replaced the hero crop, which carried duplicate chip icons, with a generated exact-subject Emerald Campus hero image.
+- Added the missing solar circle so the five hero circles match the concept order.
+- Added width, height, aspect ratio, decoding and loading rules to every image.
+- Added og:image and twitter:image from the one central baseUrl switch.
+- GitHub Pages address verified live. Suite grew to 363 checks.
+
 ## Precision pass 1.1.0 — 1 January 2027
 
 - Compared every module against the approved Emerald Campus concept. Record in CONCEPT-COMPARISON.md.

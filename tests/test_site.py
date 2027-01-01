@@ -105,5 +105,24 @@ check("config switch internal links unchanged",
       sorted(re.findall(r'href="(?!https?://)[^"]*"', _before)) ==
       sorted(re.findall(r'href="(?!https?://)[^"]*"', open(os.path.join(_dst, "index.html")).read())))
 shutil.rmtree(_tmp, ignore_errors=True)
+# image identity checks
+import glob as _glob
+_imgs = sorted(_glob.glob(os.path.join(ROOT, "assets/img/*.svg")))
+check("image audit exists", os.path.isfile(os.path.join(ROOT, "IMAGE-AUDIT.md")))
+check("eight concept images ship", len(_imgs) == 8)
+for _f in _imgs:
+    _t = open(_f, encoding="utf-8").read()
+    check(f"image embedded {_f}", "data:image/jpeg;base64," in _t and 'viewBox=' in _t)
+for r in ROUTES:
+    _p = os.path.join(r, "index.html") if r else "index.html"
+    _h = read(_p)
+    for _tag in re.findall(r"<img[^>]*>", _h):
+        check(f"{r} img dimensions", 'width="' in _tag and 'height="' in _tag)
+        check(f"{r} img alt present", 'alt="' in _tag)
+    check(f"{r} og image", 'property="og:image"' in _h and "hero-estate.svg" in _h)
+check("solar thumb in concept order", "thumb-solar.svg" in home)
+check("hero fetchpriority", 'fetchpriority="high"' in home)
+check("aspect ratio css", "aspect-ratio:1/1" in css and "aspect-ratio:370/174" in css)
+check("inner hero side by side", ".pagehero>.pagehero-photo{position:absolute" in css and "padding-right:min(47%" in css)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
