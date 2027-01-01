@@ -1,5 +1,15 @@
 # Changelog
 
+## Polish fix 1.2.4 — 2 January 2027
+
+- Prepared locally for approval. No push in this pass.
+- Every inner hero gained three honest highlight chips under its paragraph so the text column fills the band. Produce carries the seasonal rhythm of daily dairy and eggs, weekly bazar harvest, seasonal fruit and fish. Hero band height eased from 420 to 380 pixels.
+- Visit gate photo replaced with a sharper generated exact-subject image at 700 by 350. Stone pillars frame the pond with a blank wooden signboard.
+- Pulses and greens card replaced with one seamless generated field image at 560 by 280. The split composite seam is gone.
+- Bazar banner image regenerated with the whole SwiftHaul truck inside the frame at 700 by 350. Banner photo positioning now anchors left so cover cropping keeps the full truck with readable livery.
+- Produce vegetable image sharpened with contrast, colour and unsharp masking at 660 by 330. Hero estate image recompressed at 510 by 510 to fund the new imagery inside the 500 KB budget.
+- Asset links versioned with ?v=124. Suite grew to 442 checks.
+
 ## Polish fix 1.2.3 — 2 January 2027
 
 - Browser pixel check at 1920 pixels passed for home, estate and produce in both themes.

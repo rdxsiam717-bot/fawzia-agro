@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=123" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=123" in _h)
-check("home versioned assets", "assets/site.css?v=123" in home and "assets/site.js?v=123" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=123" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=124" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=124" in _h)
+check("home versioned assets", "assets/site.css?v=124" in home and "assets/site.js?v=124" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=124" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=123" in _h and "assets/site.js?v=123" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=124" in _h and "assets/site.js?v=124" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -165,9 +165,24 @@ check("soil loop css grid", ".soilloop{list-style:none" in css and "grid-templat
 check("panel flex balance", ".panel{display:flex;flex-direction:column}" in css and ".soilnote{margin-top:auto" in css)
 check("audit-123 marker", "audit-123" in css)
 _prod = read("produce/index.html")
-check("produce hero hires dims", 'width="880" height="440"' in _prod and "produce-vegetables.svg" in _prod)
+check("produce hero hires dims", 'width="660" height="330"' in _prod and "produce-vegetables.svg" in _prod)
 _veg = open(os.path.join(ROOT,"assets/img/produce-vegetables.svg"),encoding="utf-8").read()
-check("veg svg 880x440", 'width="880" height="440"' in _veg and 'viewBox="0 0 880 440"' in _veg)
+check("veg svg 660x330", 'width="660" height="330"' in _veg and 'viewBox="0 0 660 330"' in _veg)
+
+# polish 1.2.4 checks
+check("audit-124 marker", "audit-124" in css)
+check("herochips css", ".herochips{list-style:none" in css and "flex-wrap:wrap" in css)
+for r in ROUTES[1:]:
+    _h = read(os.path.join(r, "index.html"))
+    check(f"{r} hero chips balanced", 'class="herochips"' in _h and _h.count('class="herochips"') == 1 and _h.index("herochips") < _h.index("pagehero-media"))
+check("produce rhythm chips", "Daily dairy and eggs" in _prod and "Weekly bazar harvest" in _prod and "Seasonal fruit and fish" in _prod)
+check("inner hero height balanced", "section.pagehero.pagehero--split{min-height:380px}" in css)
+check("banner whole truck position", ".banner-photo{aspect-ratio:700/350;object-position:8% center}" in css)
+check("contact hero truck position", 'img.pagehero-photo[src$="bazar-delivery.svg"]{object-position:12% center}' in css)
+for _f,_d in [("visit-gate.svg",'width="700" height="350"'),("produce-pulses.svg",'width="560" height="280"'),("bazar-delivery.svg",'width="700" height="350"'),("hero-estate.svg",'width="510" height="510"')]:
+    _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
+    check(f"{_f} new dims", _d in _s)
+check("pulses seamless alt", "flowing into green pulse crops" in home and "beside solar panels" not in home)
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")
 check("site weight under 500KB", _total < 500000)

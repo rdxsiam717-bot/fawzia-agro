@@ -193,3 +193,15 @@ h1,h2,h3,p,li,td,th,.btn,.eyebrow{overflow-wrap:break-word}
 .soilnote{margin-top:auto;padding-top:1rem;font-weight:700}
 .panel .panel-photo{margin-top:auto}
 @media(max-width:560px){.soilloop{grid-template-columns:minmax(0,1fr)}}
+
+/* polish 1.2.4 audit-124: balanced inner heroes, seamless imagery, whole truck */
+section.pagehero.pagehero--split{min-height:380px}
+section.pagehero.pagehero--split>.pagehero-media{min-height:380px}
+.herochips{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;margin:1.35rem 0 0;padding:0}
+.herochips li{background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:.45rem .85rem;font-weight:700;font-size:.9rem;color:var(--text)}
+.banner-photo{aspect-ratio:700/350;object-position:8% center}
+.panel-photo{aspect-ratio:700/350}
+section.pagehero.pagehero--split .pagehero-media>img.pagehero-photo[src$="bazar-delivery.svg"]{object-position:12% center}
+section.pagehero.pagehero--split .pagehero-media>img.pagehero-photo[src$="produce-vegetables.svg"]{object-position:center}
+@media(max-width:820px){section.pagehero.pagehero--split>.pagehero-media{min-height:240px}}
+@media(min-width:2200px){section.pagehero.pagehero--split{min-height:440px}section.pagehero.pagehero--split>.pagehero-media{min-height:440px}}

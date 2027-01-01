@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 425 passed, 0 failed.
+`python3 tests/test_site.py` — 442 passed, 0 failed.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 
@@ -50,3 +50,7 @@ SECTION-AUDIT.md records header, hero, stat band, produce cards, bazar banner, s
 ## Polish fix 1.2.3
 
 Browser verification at 1920 by 959 passed for estate and produce inner heroes side by side in light and dark modes. Home header, hero, stat band, produce cards, bazar banner and footer rendered with no cut-off or overlap. Two minor notes were fixed in 1.2.3. The Soil first panel gained a four step soil and feed loop plus flex panel balancing. The produce vegetable image was regenerated at 1024 by 512 from the approved concept subject and shipped at 880 by 440, replacing the soft 370 by 174 crop. Suite result 425 passed with 0 failed. Site weight measured 475,031 bytes, under the 500 KB budget. Local serving returned 200 for all seven routes, sitemap, robots, versioned CSS and JavaScript and every image asset. Narrow 390 pixel rendering could not be pixel tested because the browser had no viewport resize control. That gap is stated plainly rather than claimed as passed.
+
+## Polish fix 1.2.4
+
+Browser verification of live 1.2.3 at 1920 pixels passed the Soil first panel. Five minor notes were fixed locally. Inner heroes gained highlight chips with a shorter 380 pixel band. Visit gate, pulses and bazar images were regenerated as exact subjects. Banner positioning anchors left so the whole truck stays visible. Produce vegetables were sharpened. Suite result 442 passed with 0 failed. Local serving returned 200 for all seven routes, sitemap, robots, versioned CSS and JavaScript, favicon and every image. This pass is prepared locally for approval with no push. Pixel proof of 1.2.4 stays with a browser pass after approval and deployment.

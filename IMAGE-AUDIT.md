@@ -45,3 +45,7 @@ Approved concept: one 2048 by 1152 board showing dark mode left and light mode r
 ## Polish fix 1.2.3 image notes
 
 Remaining concept imagery was recompressed at quality 65 with no visible loss intended, funding the larger vegetable image inside the 500 KB budget. Final site weight measured 475,031 bytes across the rebuild folder. Every image was then checked live by HTTP status, content type and byte size after push.
+
+## Polish fix 1.2.4 image notes
+
+Visit gate regenerated at 700 by 350 with stone pillars, pond, trees and a blank wooden signboard. Pulses regenerated as one seamless mustard and pulse field at 560 by 280 with no split seam. Bazar delivery regenerated at 700 by 350 with the whole SwiftHaul truck inside the frame. Banner CSS anchors the photo left so cover cropping cannot cut the truck. Produce vegetables sharpened at 660 by 330. Hero estate recompressed at 510 by 510. Total weight stays under the 500 KB budget. Prepared locally for approval with no push in this pass.
