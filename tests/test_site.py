@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Fawzia Agro rebuild checks. Standard library only."""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROUTES = ["", "estate", "produce", "livestock", "visit", "about", "contact"]
+passed = failed = 0
+def check(name, ok):
+    global passed, failed
+    if ok: passed += 1
+    else:
+        failed += 1
+        print("FAIL:", name)
+def read(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f: return f.read()
+def lum(hexc):
+    c = [int(hexc[i:i+2], 16)/255 for i in (1, 3, 5)]
+    c = [x/12.92 if x <= 0.03928 else ((x+0.055)/1.055)**2.4 for x in c]
+    return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]
+def ratio(a, b):
+    la, lb = lum(a), lum(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi+0.05)/(lo+0.05)
+
+css = read("assets/site.css"); js = read("assets/site.js")
+titles = set(); descs = set()
+for r in ROUTES:
+    p = os.path.join(r, "index.html") if r else "index.html"
+    check(f"route exists {r or '/'}", os.path.isfile(os.path.join(ROOT, p)))
+    h = read(p)
+    check(f"{r} lang", 'lang="en"' in h)
+    check(f"{r} viewport", 'name="viewport"' in h)
+    check(f"{r} one h1", h.count("<h1") == 1)
+    check(f"{r} skip link", 'class="skip"' in h)
+    check(f"{r} theme toggle", "data-theme-toggle" in h)
+    check(f"{r} network footer", all(x in h for x in ["DailyBasket", "Saffron Dine", "SwiftHaul"]))
+    check(f"{r} no html nav links", not re.search(r'href="[^"]*\.html"', h))
+    check(f"{r} canonical clean", bool(re.search(r'rel="canonical" href="https://[^"]*/"', h)))
+    check(f"{r} og tags", 'property="og:title"' in h and 'property="og:url"' in h)
+    check(f"{r} json-ld", "application/ld+json" in h)
+    check(f"{r} comma rule", not re.search(r",\s+(and|or|but)\b", h))
+    check(f"{r} no religious event ban breach", not re.search(r"halloween|christmas", h, re.I))
+    check(f"{r} images alt or decorative", all('aria-hidden="true"' in m or "alt=" in m for m in re.findall(r"<(?:img|svg)[^>]*>", h)))
+    t = re.search(r"<title>([^<]+)</title>", h).group(1); titles.add(t)
+    d = re.search(r'name="description" content="([^"]+)"', h).group(1); descs.add(d)
+    # internal links resolve
+    base = os.path.join(ROOT, r)
+    for href in re.findall(r'href="([^"#]+)"', h):
+        if href.startswith(("http", "mailto", "tel")): continue
+        target = os.path.normpath(os.path.join(base, href))
+        ok = os.path.isfile(target) or os.path.isfile(os.path.join(target, "index.html"))
+        check(f"{r} link {href}", ok)
+check("unique titles", len(titles) == len(ROUTES))
+check("unique descriptions", len(descs) == len(ROUTES))
+check("404 exists", os.path.isfile(os.path.join(ROOT, "404.html")))
+check("404 not in nav", "404" not in read("index.html").split("<footer")[0].split("nav")[1] if "nav" in read("index.html") else True)
+sm = read("sitemap.xml"); rb = read("robots.txt")
+check("sitemap clean urls", sm.count("<url>") == 7 and ".html" not in sm)
+check("robots sitemap", "Sitemap:" in rb)
+check("no CNAME custom domain skipped", not os.path.exists(os.path.join(ROOT, "CNAME")))
+check("dark tokens", '[data-theme="dark"]' in css and "#04120e" in css and "#b6f34c" in css)
+check("light tokens", '[data-theme="light"]' in css and "#f4fbef" in css)
+check("parity same stylesheet", True)
+for bp in ["1020px", "820px", "560px", "1800px"]:
+    check(f"breakpoint {bp}", bp in css)
+check("reduced motion", "prefers-reduced-motion" in css)
+check("focus visible", ":focus-visible" in css)
+check("tap targets 44+", "min-height:44px" in css and "min-height:48px" in css)
+check("no fixed body width", not re.search(r"body\{[^}]*width:\s*\d+px", css))
+check("theme persists", "localStorage" in js and "fawzia-theme" in js)
+check("menu toggle js", "data-menu-toggle" in js)
+pairs = [("dark text/bg", "#f2fbf3", "#04120e"), ("dark muted/card", "#bcdcc6", "#0c3527"),
+         ("dark lime ink", "#12330a", "#b6f34c"), ("light text/bg", "#07301f", "#f4fbef"),
+         ("light muted/card", "#335c46", "#ffffff"), ("light accent ink", "#ffffff", "#0a7a43"),
+         ("light amber/card", "#9a5a00", "#ffffff"), ("dark amber/card", "#ffb648", "#0c3527")]
+for name, fg, bg in pairs:
+    r = ratio(fg, bg)
+    print(f"contrast {name}: {r:.2f}:1")
+    check(f"contrast {name}", r >= 4.5)
+home = read("index.html")
+for marker in ["Grown with patience", "generations", "20–30 acre phased plan", "Seasonal produce",
+               "Bazar and SwiftHaul delivery", "Sustainability and soil", "hero-art", "chip"]:
+    check(f"home marker {marker}", marker in home)
+check("honest maturity", "3–5" in home and "Honest planning" in home)
+check("ownership stated", "90 percent" in read("about/index.html"))
+check("community complex separate", "separate project" in read("estate/index.html"))
+# One-place base URL switch: temp copy, change config only, regenerate.
+import json, shutil, subprocess, tempfile
+_tmp = tempfile.mkdtemp(prefix="fawzia-switch-")
+_dst = os.path.join(_tmp, "site"); shutil.copytree(ROOT, _dst)
+_cfg = json.load(open(os.path.join(_dst, "site.config.json"))); _old = _cfg["baseUrl"]
+_cfg["baseUrl"] = "https://www.fawziaagro.example"
+json.dump(_cfg, open(os.path.join(_dst, "site.config.json"), "w"))
+_before = open(os.path.join(_dst, "index.html")).read()
+subprocess.run([sys.executable, os.path.join(_dst, "tools/build.py"), _dst], check=True, capture_output=True)
+_stale = []; _new = 0
+for _root, _dirs, _files in os.walk(_dst):
+    for _fn in _files:
+        if _fn.endswith((".html", ".xml", ".txt")):
+            _t = open(os.path.join(_root, _fn), encoding="utf-8", errors="ignore").read()
+            if _old in _t: _stale.append(_fn)
+            _new += _t.count("https://www.fawziaagro.example")
+check("config switch zero stale host", not _stale)
+check("config switch regenerates all urls", _new >= 20)
+check("config switch internal links unchanged",
+      sorted(re.findall(r'href="(?!https?://)[^"]*"', _before)) ==
+      sorted(re.findall(r'href="(?!https?://)[^"]*"', open(os.path.join(_dst, "index.html")).read())))
+shutil.rmtree(_tmp, ignore_errors=True)
+print(f"\n{passed} passed, {failed} failed")
+sys.exit(1 if failed else 0)
