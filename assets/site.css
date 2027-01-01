@@ -269,3 +269,7 @@ footer.site .logo{line-height:1.15}
 /* footer explore length 1.3.1 audit-131: Orchards plus Bazar links lengthen Explore toward other column bottoms */
 .foot-explore li{margin:.18rem 0;line-height:1.42}
 @media(max-width:560px){.foot-explore li{margin:.14rem 0}}
+
+/* footer explore level 1.3.2 audit-132: seven links level Explore with other bottoms, tight divider gap */
+.foot-explore li{margin:.18rem 0;line-height:1.42}
+@media(max-width:560px){.foot-explore ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-explore li{margin:.14rem 0}.foot-explore li:last-child{grid-column:1/-1}}

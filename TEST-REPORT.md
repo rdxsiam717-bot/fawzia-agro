@@ -78,3 +78,7 @@ Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus hon
 ## Footer content balance 1.3.0
 
 727 passed with 0 failed. Browser residual on 1.2.9: column bottoms at about 20, 50, 105 plus 185 pixels above the divider from honest to brand. Brand plus supply gained true lines. Honest status compressed. Explore kept. Fractions 1.42, 0.44, 1.28 plus 1.18. Assertions cover brand estate lines, supply shelves plus menus plus bazar, compressed honest wording, live links Not stated plus ?v=130 assets on every page. Target bottoms within about 25 pixels at 1920 pixels pending browser pixel proof.
+
+## Footer Explore level 1.3.2
+
+738 passed with 0 failed. Browser residual on 1.3.1: brand, supply plus honest about 60 pixels above the divider, Explore about 25 pixels above the divider and about 35 pixels below the other bottoms. Bazar removed from footer Explore only, Orchards kept, seven links at tight spacing targeting bottoms within about 15 pixels and divider gaps near 25 to 35 pixels. Assertions cover seven-link exact counts, removed Bazar footer link, mobile last-row span plus ?v=132 assets on every page. Browser pixel proof pending parent check after live verification.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Footer Explore level 1.3.2 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.3.1 measured brand, supply plus honest bottoms aligned about 60 pixels above the divider, while eight-link Explore ended about 25 pixels above the divider and overshot the other bottoms by about 35 pixels. The footer grew taller with an empty band under the text columns.
+- One added Explore link was removed. Orchards stays and Bazar leaves the footer Explore list on every page, while header plus search Bazar links stay untouched. Seven links at the current tight spacing drop Explore by about one link line, targeting all four bottoms within about 15 pixels and column-to-divider gaps near 25 to 35 pixels with a tight footer again.
+- Mobile Explore stays two columns with seven links, and the final Contact link spans the last row cleanly. Dark plus light parity holds. Comma rule clean.
+- Asset links versioned with ?v=132 plus audit-132 marker. Suite grew to 738 checks with seven-link, removed-Bazar plus mobile-row assertions.
+
 ## Footer Explore length 1.3.1 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.3.0 measured column bottom gaps to the divider at brand about 20 pixels, Explore about 45 pixels, supply about 28 pixels plus honest about 28 pixels. Explore was the sole short column with a 25 to 28 pixel spread.
