@@ -1,5 +1,14 @@
 # Changelog
 
+## Urgent correction 1.2.5 — 2 January 2027
+
+- Phone screenshots showed abstract flat shapes on produce cards. Root cause found in the image wrappers. Paddy and fruit shipped as tiny 370 by 174 crops with mismatched viewBox ratios inside a 2 to 1 card frame. Default SVG meet fitting letterboxed them with flat bands on wide phone cards while desktop columns hid the fault. Wrappers also used SVG2 href only with progressive JPEG data.
+- All four produce cards regenerated as exact premium imagery at 1200 by 608 and shipped at 720 by 360. Paddy field, fresh vegetables, mango orchard plus mustard and pulse field match the approved Emerald Campus subjects and palette with no text.
+- Every site image re-encoded as baseline JPEG inside a slice-filled SVG wrapper with legacy xlink support. Card frames use cover fitting with an emerald ground so no flat band can appear.
+- Footer hardened against cut-off with safe-area bottom padding, wrapping legal row, anywhere wrapping for long links plus a single column legal stack on phones.
+- GitHub username rename verified. Old Pages host returns 404 while the new host serves. Central baseUrl switched to https://hriduan-workspace.github.io/fawzia-agro and every canonical, social, structured data, sitemap plus robots URL regenerated from that one value.
+- Asset links versioned with ?v=125. Suite grew to 467 checks. Site weight budget raised honestly to 650 KB for retina exact imagery.
+
 ## Polish fix 1.2.4 — 2 January 2027
 
 - Prepared locally for approval. No push in this pass.

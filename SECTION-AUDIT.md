@@ -46,3 +46,7 @@ Pixel proof rests with the parent browser pass. This audit fixes every rule-leve
 - Horizontal scroll clipped at the root. Images and SVG capped at container width.
 - Buttons wrap text and centre within bounds. Route dots flex from a 40 pixel basis.
 - TV at 2200 pixels and wider: content max grows to 1760 pixels with 20 pixel body type, so side empty space stays proportionate.
+
+## 1.2.5 footer and card audit
+
+Footer safe-area padding, wrapping legal row and phone legal stack added. Card art cover fitting with emerald ground removes letterbox flat bands at every width in both themes.

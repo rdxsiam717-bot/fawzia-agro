@@ -16,7 +16,7 @@ Custom domain connection is intentionally skipped for now. Every absolute public
 
 - File: `site.config.json`
 - Field: `baseUrl`
-- Current value: `https://rdxsiam717-bot.github.io/fawzia-agro`
+- Current value: `https://hriduan-workspace.github.io/fawzia-agro`
 - Future example: `https://www.fawziaagro.com` with no trailing slash
 
 When ready: change `baseUrl` in that one file, run `python3 tools/build.py`, then redeploy by pushing to the repository main branch. Canonical tags, Open Graph URLs, structured data, sitemap and robots all regenerate together. No page needs hand editing. Static hosting cannot rewrite canonical tags at request time, so the build step is the honest instant switch. Internal links need no change at all.
@@ -35,7 +35,7 @@ The test suite covers routes, link resolution, contrast in both themes, heading 
 
 ## Deployment boundary
 
-Push and GitHub Pages verification were authorised for this rebuild update only on 1 January 2027. The rebuild is pushed to the main branch and the Pages address is verified live at https://rdxsiam717-bot.github.io/fawzia-agro/ with every route and image returning 200. Later updates need fresh approval. No custom domain, no DNS change and no CNAME file in this update.
+Push and GitHub Pages verification were authorised for this rebuild update only on 1 January 2027. The rebuild is pushed to the main branch and the Pages address is verified live at https://hriduan-workspace.github.io/fawzia-agro/ with every route and image returning 200. Later updates need fresh approval. No custom domain, no DNS change and no CNAME file in this update.
 
 ## Interlinks
 

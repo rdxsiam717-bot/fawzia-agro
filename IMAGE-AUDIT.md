@@ -49,3 +49,7 @@ Remaining concept imagery was recompressed at quality 65 with no visible loss in
 ## Polish fix 1.2.4 image notes
 
 Visit gate regenerated at 700 by 350 with stone pillars, pond, trees and a blank wooden signboard. Pulses regenerated as one seamless mustard and pulse field at 560 by 280 with no split seam. Bazar delivery regenerated at 700 by 350 with the whole SwiftHaul truck inside the frame. Banner CSS anchors the photo left so cover cropping cannot cut the truck. Produce vegetables sharpened at 660 by 330. Hero estate recompressed at 510 by 510. Total weight stays under the 500 KB budget. Prepared locally for approval with no push in this pass.
+
+## 1.2.5 phone-safe exact imagery
+
+Four produce images regenerated exact at 1200 by 608 and shipped 720 by 360 baseline JPEG with slice fill plus xlink support. Every other image re-encoded the same phone-safe way. Final card subjects viewed and verified individually before shipping.

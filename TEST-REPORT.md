@@ -54,3 +54,7 @@ Browser verification at 1920 by 959 passed for estate and produce inner heroes s
 ## Polish fix 1.2.4
 
 Browser verification of live 1.2.3 at 1920 pixels passed the Soil first panel. Five minor notes were fixed locally. Inner heroes gained highlight chips with a shorter 380 pixel band. Visit gate, pulses and bazar images were regenerated as exact subjects. Banner positioning anchors left so the whole truck stays visible. Produce vegetables were sharpened. Suite result 442 passed with 0 failed. Local serving returned 200 for all seven routes, sitemap, robots, versioned CSS and JavaScript, favicon and every image. This pass is prepared locally for approval with no push. Pixel proof of 1.2.4 stays with a browser pass after approval and deployment.
+
+## 1.2.5
+
+467 passed with 0 failed. Contrast 5.42 to 18.09. Renamed host canonical checks plus xlink slice checks plus footer safe-area checks included.

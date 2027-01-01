@@ -1,6 +1,6 @@
 {
- "baseUrl": "https://rdxsiam717-bot.github.io/fawzia-agro",
- "baseUrlStatus": "GitHub Pages address verified live on 1 January 2027. Custom domain intentionally not connected yet. Change baseUrl only, then run tools/build.py and redeploy.",
+ "baseUrl": "https://hriduan-workspace.github.io/fawzia-agro",
+ "baseUrlStatus": "GitHub username renamed 2 January 2027. New Pages address verified live. Custom domain intentionally not connected yet. Change baseUrl only, then run tools/build.py and redeploy.",
  "routes": [
   "/",
   "/estate/",
