@@ -84,3 +84,7 @@ Footer audited at 1920, 1280, 1024, 768, 430, 390 plus 360 pixel widths by CSS r
 ## 1.4.0 interconnected sections
 
 Every header page carries richer sections plus an Interconnected only network section. Orchards, Bazar and Delivery anchors now land on full sections. Solar depth sits on About. Footer Explore stays seven links level with other columns. No clipping rules changed. Mobile stacks network cards in one column.
+
+## SwiftHaul logo 1.4.2
+
+Logo lockup sits above every SwiftHaul card heading at 44 by 44 pixels and inline in the footer supply line at 18 by 18 pixels. Dark theme shows the dark variant. Light theme shows the light variant. Footer column bottoms stay level.

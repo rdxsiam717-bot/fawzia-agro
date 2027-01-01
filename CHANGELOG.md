@@ -1,5 +1,12 @@
 # Changelog
 
+## SwiftHaul logo 1.4.2 — 2 January 2027
+
+- Audit found no standalone SwiftHaul logo file on the site. The old green S mark lived inside the delivery truck photograph used in the network card and delivery sections.
+- Latest approved logo taken from the live SwiftHaul site: dark variant 1090 by 1165 and light variant 1165 by 1165, shipped as retina SVG wrappers at 449 by 480 and 480 by 480.
+- Truck photograph rebranded with the approved light logo plus SwiftHaul wordmark inside the cargo panel. Old green mark removed with zero old-mark filenames shipped.
+- Logo placed at 44 by 44 pixels in every SwiftHaul network card and the Visit delivery card, plus 18 by 18 pixels in the footer supply line. Theme toggle swaps dark and light variants. Assets versioned ?v=142 with audit-142 marker.
+
 ## Network alignment polish 1.4.1 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.4.0 passed footer level with all column bottoms about 20 pixels above the divider. Solar plus orchard link-less cards had larger copy-to-pill gaps. The interconnected bottom row was text only with uneven empty space and links not bottom aligned.

@@ -75,3 +75,7 @@ Five generated photographs at 1920 by 960 native, visually checked one by one, s
 ## 1.4.0 new images
 
 Dairy shed, fish harvest, solar greenhouse and packing shed generated exact subject at 1920 by 960 native, viewed before shipping, encoded baseline JPEG quality 70 inside 960 by 480 slice SVG wrappers with xlink support, alt text, dimensions and lazy loading.
+
+## SwiftHaul logo 1.4.2
+
+Latest approved SwiftHaul logo from its live site ships in dark and light variants. The delivery truck photograph now carries the approved logo and wordmark, with the old green mark removed.

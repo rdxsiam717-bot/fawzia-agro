@@ -94,3 +94,7 @@ Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus hon
 ## Interconnected network 1.4.0
 
 891 passed with 0 failed. Outbound href allowlist contains only Fawzia Agro canonical routes plus verified DailyBasket, Saffron Dine, SwiftHaul, Community Complex and Omor Consortium addresses, each curl verified 200 before linking. BijliBondhu and Farzana Foundation carry live link Not stated. Old foundation name count zero in shipped files. Four new 960 by 480 images from 1920 by 960 native generation. Footer seven-link Explore retained. Browser pixel proof pending parent check.
+
+## SwiftHaul logo 1.4.2
+
+Suite result recorded in the changelog entry. Checks cover both logo variants on every page, theme toggle rules, precise 44 pixel and 18 pixel placements and zero old-mark filenames.
