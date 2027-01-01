@@ -296,3 +296,9 @@ footer.site .foot-honest a{color:var(--accent2);text-decoration:underline;text-u
 [data-theme="dark"] .swlogo-light{display:none!important}
 [data-theme="light"] .swlogo-dark{display:none!important}
 .swlogo-small{width:18px;height:18px;border-radius:5px;margin:0 .35rem 0 0;vertical-align:-4px;box-shadow:none}
+
+/* network heading alignment 1.4.3 audit-143: SwiftHaul logo inline beside heading, one baseline across network row */
+.card .body h3{display:flex;align-items:center;min-height:34px}
+.card .body h3.swhead{gap:.55rem;margin:.2rem 0 .45rem}
+.swlogo-inline{width:34px;height:34px;border-radius:9px;margin:0;flex:none}
+.card .body h3.swhead>span:last-child{min-width:0}

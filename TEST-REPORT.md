@@ -98,3 +98,7 @@ Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus hon
 ## SwiftHaul logo 1.4.2
 
 Suite result recorded in the changelog entry. Checks cover both logo variants on every page, theme toggle rules, precise 44 pixel and 18 pixel placements and zero old-mark filenames.
+
+## Network heading alignment 1.4.3
+
+1073 passed with 0 failed. Browser residual on 1.4.2: SwiftHaul heading pushed lower than DailyBasket plus Saffron Dine headings by the 44 pixel lockup above it. Logo now inline at 34 by 34 pixels inside the heading on every network card plus the Visit delivery card. All card headings share a 34 pixel minimum height flex row so headings share one baseline. Checks cover inline heading logo per page, zero standalone lockups, footer 18 pixel logo unchanged, theme variants plus ?v=143 assets. Contrast 5.42 to 18.09. Comma rule clean.

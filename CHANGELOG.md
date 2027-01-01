@@ -1,5 +1,11 @@
 # Changelog
 
+## Network heading alignment 1.4.3 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.4.2 passed the SwiftHaul logo in both themes with the truck lockup crisp, the old green mark absent plus footer bottoms level. The 44 pixel logo lockup above the SwiftHaul heading pushed that heading plus copy lower than DailyBasket plus Saffron Dine headings in the same network row.
+- SwiftHaul logo now sits inline at 34 by 34 pixels left of the heading text inside the heading itself on every page network card plus the Visit delivery card. Every card heading shares one flex row rule with 34 pixel minimum height plus centred alignment, so network headings share one baseline across the row.
+- Footer 18 pixel inline logo stays unchanged. Theme toggle still swaps dark plus light variants. Assets versioned ?v=143 with audit-143 marker. Suite 1073 passed with 0 failed, including inline heading logo, no standalone lockup above any heading, footer logo unchanged plus heading baseline rules. Comma rule clean. Dark plus light parity holds.
+
 ## SwiftHaul logo 1.4.2 — 2 January 2027
 
 - Audit found no standalone SwiftHaul logo file on the site. The old green S mark lived inside the delivery truck photograph used in the network card and delivery sections.
