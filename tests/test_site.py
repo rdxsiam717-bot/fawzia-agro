@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=128" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=128" in _h)
-check("home versioned assets", "assets/site.css?v=128" in home and "assets/site.js?v=128" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=128" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=129" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=129" in _h)
+check("home versioned assets", "assets/site.css?v=129" in home and "assets/site.js?v=129" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=129" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -142,7 +142,7 @@ check("images contained", "img,svg{max-width:100%}" in css)
 check("hero minmax columns", ".hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}" in css)
 check("stats minmax columns", "repeat(4,minmax(0,.8fr))" in css)
 check("card grids minmax", "repeat(4,minmax(0,1fr))" in css and "repeat(3,minmax(0,1fr))" in css and "repeat(2,minmax(0,1fr))" in css)
-check("footer minmax columns", ".footgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.15fr) minmax(0,.95fr)" in css)
+check("footer minmax columns", ".footgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,.48fr) minmax(0,1.32fr) minmax(0,1.15fr)" in css)
 check("banner minmax columns", ".banner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}" in css)
 check("header compact laptop", "@media(max-width:1240px)" in css and "@media(max-width:1180px){.signin{display:none}}" in css)
 check("header hamburger tablet", "@media(max-width:1020px)" in css and "nav.main{display:none;width:100%" in css)
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=128" in _h and "assets/site.js?v=128" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=129" in _h and "assets/site.js?v=129" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -253,7 +253,7 @@ for _m in ["Wooden fishing deck","Thatched kureghor hut","Bazar stalls with stri
     check(f"visit alt {_m}", _m in _vis)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v127 assets", "?v=128" in _h and "?v=126" not in _h)
+    check(f"{_p} v127 assets", "?v=129" in _h and "?v=126" not in _h)
 
 # footer gap fix 1.2.8 checks: measured spacing ceilings desktop and mobile
 check("audit-128 marker", "audit-128" in css)
@@ -270,7 +270,19 @@ check("legal mobile close", ".legal{margin-top:16px;padding-top:12px" in css)
 for _p in _allpages:
     _h=read(_p)
     check(f"{_p} footer present once", _h.count('<footer class="site">') == 1 and 'class="footgrid"' in _h and 'class="legal"' in _h)
-    check(f"{_p} v128 assets final", "?v=128" in _h and "?v=127" not in _h)
+    check(f"{_p} v129 assets final", "?v=129" in _h and "?v=128" not in _h)
+
+# footer balance fix 1.2.9 checks
+check("audit-129 marker", "audit-129" in css)
+check("explore column narrowed to content", "minmax(0,.48fr)" in css and ".foot-explore ul{display:grid" in css)
+check("brand supply honest widened", "minmax(0,1.5fr)" in css and "minmax(0,1.32fr)" in css and "minmax(0,1.15fr)" in css)
+check("footer tablet balanced fractions", "@media(max-width:1020px){.footgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:26px;row-gap:18px}}" in css)
+check("footer mobile explore two column tight", ".foot-explore ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}" in css and "row-gap:15px" in css)
+for _p in _allpages:
+    _h=read(_p)
+    check(f"{_p} honest status balanced content", "Self-sufficiency is a maturity target" in _h and "Owned by Hriduan with Fawzia as Director" in _h and "Land location: Not stated" in _h)
+    check(f"{_p} footer balance classes", 'class="foot-explore"' in _h and 'class="foot-supply"' in _h and 'class="foot-honest"' in _h)
+    check(f"{_p} v129 assets final", "?v=129" in _h and "?v=128" not in _h)
 
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")

@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 442 passed, 0 failed.
+`python3 tests/test_site.py` — 638 passed, 0 failed.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 
@@ -70,3 +70,7 @@ Browser verification of live 1.2.3 at 1920 pixels passed the Soil first panel. F
 ## 1.2.8 footer gap fix
 
 609 passed with 0 failed. New checks assert audit-128 versioning on every page, footer margin plus padding ceilings, column plus row gap ceilings, reset heading paragraph plus list margins, legal row closeness, section to footer gap cap, tablet two column tightening plus mobile single column tightening. Before values desktop: section to footer about 105 pixels, top padding about 44 pixels, legal divider to text about 54 pixels, bottom padding about 41 pixels. After values desktop: section to footer 64 pixels maximum combined, top padding 36 pixels maximum, legal divider to text 34 pixels, bottom padding 18 pixels plus safe area. Before values mobile 390 pixels: section to footer 74 pixels, top padding 35 pixels, column gap 20.8 pixels, legal divider to text about 51 pixels, bottom padding 38 pixels plus safe area. After values mobile: section to footer 40 pixels combined, top padding 24 pixels, column gap 16 pixels, legal divider to text 28 pixels, bottom padding 16 pixels plus safe area. Phone pixel proof remains Hriduan retest because this browser cannot resize to phone width.
+
+## Footer balance 1.2.9
+
+Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus honest status at 1.15fr. Honest status carries three true lines so column bottoms align. Tablet fractions 1.15fr plus 0.85fr. Mobile Explore links sit in two tight columns. Assertions cover fractions, balance classes, honest content plus ?v=129 assets on every page.

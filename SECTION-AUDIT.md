@@ -62,3 +62,8 @@ Cards on every page use flex column layout with full height inside stretched gri
 ## 1.2.8 footer gap audit
 
 Footer audited at 1920, 1280, 1024, 768, 430, 390 plus 360 pixel widths by CSS rule measurement. Excess came from stacked section padding, footer margin, footer padding, default paragraph margins, legal margin plus legal padding. All values capped in audit-128 rules. Columns rebalanced so supply network text wraps less. Legal row moved close to its divider. Safe area bottom kept modest. No fixed footer height exists so cut-off cannot return through height clipping.
+
+## Footer balance 1.2.9
+
+- Browser residual on 1.2.8: Explore void near 190 pixels, honest status ending near 100 pixels above the divider.
+- Fix: Explore 0.48fr, brand 1.5fr, supply 1.32fr, honest 1.15fr at desktop. Honest status content distributed across three true lines. Tablet 1.15fr plus 0.85fr. Mobile single column with Explore links in two columns at 15 pixel row gap. Tight spacing from 1.2.8 retained with no cut-off risk.

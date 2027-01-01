@@ -1,5 +1,13 @@
 # Changelog
 
+## Footer balance fix 1.2.9 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.2.8 confirmed tight professional footer spacing with no cut-off. Residual faults were balance faults. The narrow Explore column left about 190 pixels of visual void before Supply network. Honest status ended about 100 pixels above the divider while the centre columns ran longest.
+- Footer grid fractions rebalanced. Explore narrows from 0.75fr to 0.48fr so its width matches link content. Brand widens to 1.5fr. Supply network widens to 1.32fr. Honest status widens to 1.15fr. At 1920 pixels the Explore column computes near 149 pixels instead of near 247 pixels.
+- Honest status now carries three short true lines covering the phased plan with self-sufficiency as a maturity target, ownership by Hriduan with Fawzia as Director, plus the DailyBasket plus Saffron Dine supply role through SwiftHaul. Land location, opening date plus prices stay Not stated. Column bottoms now align closely.
+- Tight 1.2.8 spacing retained. Tablet footer uses balanced 1.15fr plus 0.85fr fractions. Mobile stacks tight with Explore links in two columns. Dark plus light parity holds through shared tokens. Comma rule clean.
+- Asset links versioned with ?v=129 plus audit-129 marker. Suite grew to 638 checks with footer balance assertions. Plan PDF restored as a proper document with concept imagery embedded.
+
 ## Footer gap fix 1.2.8 — 2 January 2027
 
 - Hriduan reported too much gap in the footer in desktop view plus mobile view. Diagnosis measured stacked spacing. Desktop section padding plus footer margin gave about 105 pixels above the footer. Footer top padding was about 44 pixels. Legal divider to legal text was about 54 pixels. Default paragraph margins added about 17 pixels inside columns. Mobile stacked columns carried 20.8 pixel gaps with 35 pixel top padding plus 38 pixel bottom padding.
