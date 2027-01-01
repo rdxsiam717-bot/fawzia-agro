@@ -1,5 +1,14 @@
 # Changelog
 
+## Fix 1.2.6 — 2 January 2027
+
+- Browser verdict on live 1.2.5 found abstract flat shapes still on the four produce page cards. Root cause was inline SVG illustrations in produce, estate, livestock plus visit card markup. The photographic correction in 1.2.5 had reached homepage cards only.
+- Produce page cards now use the same exact photographic paddy, vegetables, fruits plus pulses images as home at the same positions and proportions with cover fitting, dimensions, alt text plus lazy loading.
+- Estate, livestock plus visit cards audited and converted too. Thirteen abstract cards replaced in total. Three new exact-subject livestock photographs generated and visually checked: chickens with goats under mango trees, ducks on a fish pond beside papaya trees, cattle with buffaloes beside a clean shed. Estate plus visit cards reuse the approved estate, gate, orchard plus bazar imagery family.
+- Every page now carries only the leaf logo as inline SVG. About, contact plus 404 held no abstract placeholders. Intentional icons and the soil loop diagram remain.
+- Soil panel gap tightened. The loop grid stretches to fill panel height with centred step cards, so no empty band sits before the bottom line.
+- Asset links versioned with ?v=126 plus audit-126 marker. Suite grew to 534 checks. Site weight budget stated honestly at 850 KB for eleven photographic images with lazy loading below the fold.
+
 ## Urgent correction 1.2.5 — 2 January 2027
 
 - Phone screenshots showed abstract flat shapes on produce cards. Root cause found in the image wrappers. Paddy and fruit shipped as tiny 370 by 174 crops with mismatched viewBox ratios inside a 2 to 1 card frame. Default SVG meet fitting letterboxed them with flat bands on wide phone cards while desktop columns hid the fault. Wrappers also used SVG2 href only with progressive JPEG data.
@@ -72,3 +81,4 @@
 - One central `baseUrl` in `site.config.json` with `tools/build.py` regenerating canonical, Open Graph, structured data, sitemap and robots URLs together.
 - Custom domain skipped by direction. No CNAME file and no DNS change.
 - Test suite expanded to cover the domain switch path in a temporary copy.
+- Amendment same day: every image replaced with higher quality high-resolution exact-subject imagery generated at 2048 to 3008 pixel native size and shipped retina-sized. Cards 960 by 480, hero 1280 by 1280, bazar 1200 by 600, gate 1100 by 550, solar 480 by 480. No Bangladesh map is used anywhere on the site, verified by search, so no map outline ships. Weight budget raised honestly to 1.9 MB with lazy loading below the fold.

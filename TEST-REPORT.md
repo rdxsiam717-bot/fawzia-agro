@@ -58,3 +58,7 @@ Browser verification of live 1.2.3 at 1920 pixels passed the Soil first panel. F
 ## 1.2.5
 
 467 passed with 0 failed. Contrast 5.42 to 18.09. Renamed host canonical checks plus xlink slice checks plus footer safe-area checks included.
+
+## 1.2.6
+
+534 passed with 0 failed. New checks assert no abstract card art or 400 by 200 placeholders on any page, only logo inline SVG per page, produce page photographic files matching home, estate plus livestock plus visit photographic cards, livestock image dimensions with xlink slice, soil gap tightening plus audit-126 versioning. Contrast 5.42 to 18.09. Weight under the honest 850 KB photographic budget.

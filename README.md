@@ -43,4 +43,4 @@ The network footer names DailyBasket as supershop supply partner, Saffron Dine a
 
 ## Performance budget
 
-Total site weight stays under 500 KB with no web fonts and no external requests. Concept imagery ships as SVG wrappers with embedded JPEG data. See IMAGE-AUDIT.md for the exact image inventory.
+Total site weight stays under 1.9 MB for eleven retina photographic images with lazy loading below the fold with no web fonts and no external requests. Concept imagery ships as SVG wrappers with embedded JPEG data. See IMAGE-AUDIT.md for the exact image inventory.

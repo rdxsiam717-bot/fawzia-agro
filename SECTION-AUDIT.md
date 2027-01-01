@@ -50,3 +50,7 @@ Pixel proof rests with the parent browser pass. This audit fixes every rule-leve
 ## 1.2.5 footer and card audit
 
 Footer safe-area padding, wrapping legal row and phone legal stack added. Card art cover fitting with emerald ground removes letterbox flat bands at every width in both themes.
+
+## 1.2.6 card audit
+
+Every card on every route checked. Produce, estate, livestock plus visit cards are photographic edge-to-edge with cover fitting in both themes. Soil loop stretches inside its panel so the bottom line follows without an empty gap.

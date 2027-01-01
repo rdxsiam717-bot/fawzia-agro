@@ -53,3 +53,9 @@ Visit gate regenerated at 700 by 350 with stone pillars, pond, trees and a blank
 ## 1.2.5 phone-safe exact imagery
 
 Four produce images regenerated exact at 1200 by 608 and shipped 720 by 360 baseline JPEG with slice fill plus xlink support. Every other image re-encoded the same phone-safe way. Final card subjects viewed and verified individually before shipping.
+
+## 1.2.6 photographic cards on every page
+
+Thirteen inline abstract card illustrations removed from produce, estate, livestock plus visit. Produce cards match home photographic files exactly. Three generated livestock photographs ship at 720 by 360 baseline JPEG inside slice-filled SVG wrappers with xlink support. Estate plus visit reuse hero estate, visit gate, orchard fruit plus bazar delivery imagery. Only the leaf logo remains inline SVG on any page.
+
+High-resolution amendment: all eleven images regenerated exact-subject at 2048–3008px native and shipped retina-sized (cards 960×480, hero 1280×1280, bazar 1200×600, gate 1100×550, solar 480×480) at JPEG quality 62 baseline inside slice SVG wrappers. No Bangladesh map is used anywhere on the site.

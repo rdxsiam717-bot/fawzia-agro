@@ -216,3 +216,9 @@ footer.site a,footer.site li,footer.site p{overflow-wrap:anywhere}
 .legal{flex-wrap:wrap;row-gap:.6rem}
 .legal>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:560px){.legal{flex-direction:column;align-items:flex-start}footer.site{padding-top:2.2rem}.footgrid{gap:1.3rem}}
+
+/* fix 1.2.6 audit-126: photographic cards on every page, no abstract placeholders */
+.soilloop{flex:1 1 auto;align-content:stretch}
+.soilloop li{display:flex;flex-direction:column;justify-content:center}
+.soilnote{margin-top:1rem}
+.card .art img{object-fit:cover}

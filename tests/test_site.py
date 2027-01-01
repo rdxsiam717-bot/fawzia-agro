@@ -109,7 +109,7 @@ shutil.rmtree(_tmp, ignore_errors=True)
 import glob as _glob
 _imgs = sorted(_glob.glob(os.path.join(ROOT, "assets/img/*.svg")))
 check("image audit exists", os.path.isfile(os.path.join(ROOT, "IMAGE-AUDIT.md")))
-check("eight concept images ship", len(_imgs) == 8)
+check("eleven photographic images ship", len(_imgs) == 11)
 for _f in _imgs:
     _t = open(_f, encoding="utf-8").read()
     check(f"image embedded {_f}", "data:image/jpeg;base64," in _t and 'viewBox=' in _t)
@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=125" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=125" in _h)
-check("home versioned assets", "assets/site.css?v=125" in home and "assets/site.js?v=125" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=125" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=126" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=126" in _h)
+check("home versioned assets", "assets/site.css?v=126" in home and "assets/site.js?v=126" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=126" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=125" in _h and "assets/site.js?v=125" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=126" in _h and "assets/site.js?v=126" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -165,9 +165,9 @@ check("soil loop css grid", ".soilloop{list-style:none" in css and "grid-templat
 check("panel flex balance", ".panel{display:flex;flex-direction:column}" in css and ".soilnote{margin-top:auto" in css)
 check("audit-123 marker", "audit-123" in css)
 _prod = read("produce/index.html")
-check("produce hero hires dims", 'width="720" height="360"' in _prod and "produce-vegetables.svg" in _prod)
+check("produce hero hires dims", 'width="960" height="480"' in _prod and "produce-vegetables.svg" in _prod)
 _veg = open(os.path.join(ROOT,"assets/img/produce-vegetables.svg"),encoding="utf-8").read()
-check("veg svg 720x360", 'width="720" height="360"' in _veg and 'viewBox="0 0 720 360"' in _veg)
+check("veg svg 960x480", 'width="960" height="480"' in _veg and 'viewBox="0 0 960 480"' in _veg)
 
 # polish 1.2.4 checks
 check("audit-124 marker", "audit-124" in css)
@@ -179,7 +179,7 @@ check("produce rhythm chips", "Daily dairy and eggs" in _prod and "Weekly bazar 
 check("inner hero height balanced", "section.pagehero.pagehero--split{min-height:380px}" in css)
 check("banner whole truck position", ".banner-photo{aspect-ratio:700/350;object-position:8% center}" in css)
 check("contact hero truck position", 'img.pagehero-photo[src$="bazar-delivery.svg"]{object-position:12% center}' in css)
-for _f,_d in [("visit-gate.svg",'width="700" height="350"'),("produce-pulses.svg",'width="720" height="360"'),("bazar-delivery.svg",'width="700" height="350"'),("hero-estate.svg",'width="510" height="510"')]:
+for _f,_d in [("visit-gate.svg",'width="1100" height="550"'),("produce-pulses.svg",'width="960" height="480"'),("bazar-delivery.svg",'width="1200" height="600"'),("hero-estate.svg",'width="1280" height="1280"')]:
     _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
     check(f"{_f} new dims", _d in _s)
 check("pulses seamless alt", "flowing into green pulse crops" in home and "beside solar panels" not in home)
@@ -193,7 +193,7 @@ for _f in ["produce-paddy.svg","produce-vegetables.svg","produce-fruits.svg","pr
     check(f"{_f} xlink slice", "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
 for _f in ["produce-paddy.svg","produce-vegetables.svg","produce-fruits.svg","produce-pulses.svg"]:
     _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
-    check(f"{_f} exact 720x360", 'width="720" height="360"' in _s and 'viewBox="0 0 720 360"' in _s)
+    check(f"{_f} exact 960x480", 'width="960" height="480"' in _s and 'viewBox="0 0 960 480"' in _s)
 _cfg2=json.load(open(os.path.join(ROOT,"site.config.json")))
 check("baseUrl renamed host", _cfg2["baseUrl"]=="https://hriduan-workspace.github.io/fawzia-agro")
 for _r in ROUTES:
@@ -201,8 +201,37 @@ for _r in ROUTES:
     check(f"{_r} canonical new host", "https://hriduan-workspace.github.io/fawzia-agro" in _h and "rdxsiam717-bot" not in _h)
 check("sitemap new host", "rdxsiam717-bot" not in read("sitemap.xml") and "hriduan-workspace.github.io" in read("sitemap.xml"))
 check("robots new host", "rdxsiam717-bot" not in read("robots.txt"))
+
+# fix 1.2.6 checks: photographic cards on every page
+check("audit-126 marker", "audit-126" in css)
+check("soil gap tightened", ".soilloop{flex:1 1 auto" in css and ".soilnote{margin-top:1rem}" in css)
+_allpages = ["index.html","404.html"]+[os.path.join(r,"index.html") for r in ROUTES[1:]]
+for _p in _allpages:
+    _h=read(_p)
+    check(f"{_p} no abstract card art", '<div class="art"><svg' not in _h and 'viewBox="0 0 400 200"' not in _h)
+    check(f"{_p} only logo inline svg", _h.count("<svg") == 2)
+for _f in ["produce-paddy.svg","produce-vegetables.svg","produce-fruits.svg","produce-pulses.svg"]:
+    check(f"produce page photographic {_f}", f'src="../assets/img/{_f}"' in _prod)
+    check(f"home photographic {_f}", f'src="assets/img/{_f}"' in home)
+for _page,_files in [("estate",["hero-estate.svg","visit-gate.svg","produce-fruits.svg"]),
+                     ("livestock",["livestock-poultry-goats.svg","livestock-ducks-fish.svg","livestock-cattle-buffalo.svg"]),
+                     ("visit",["hero-estate.svg","visit-gate.svg","bazar-delivery.svg"])]:
+    _h=read(os.path.join(_page,"index.html"))
+    for _f in _files:
+        check(f"{_page} photographic card {_f}", f'src="../assets/img/{_f}"' in _h)
+for _f in ["livestock-poultry-goats.svg","livestock-ducks-fish.svg","livestock-cattle-buffalo.svg"]:
+    _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
+    check(f"{_f} exact 960x480 xlink slice", 'width="960" height="480"' in _s and "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
+
+# amendment 1.2.6 high-resolution imagery, no Bangladesh map
+for _f,_d in [("hero-estate.svg",'width="1280" height="1280"'),("bazar-delivery.svg",'width="1200" height="600"'),("visit-gate.svg",'width="1100" height="550"'),("thumb-solar.svg",'width="480" height="480"')]:
+    _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
+    check(f"{_f} retina dims", _d in _s)
+for _p in _allpages:
+    _h=read(_p).lower()
+    check(f"{_p} no bangladesh map", "bangladesh map" not in _h and "bd-map" not in _h)
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")
-check("site weight under 650KB retina imagery budget", _total < 650000)
+check("site weight under 1.9MB retina imagery budget", _total < 1900000)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
