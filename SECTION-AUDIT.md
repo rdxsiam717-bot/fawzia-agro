@@ -72,3 +72,7 @@ Footer audited at 1920, 1280, 1024, 768, 430, 390 plus 360 pixel widths by CSS r
 
 - Desktop content distribution fixed honestly. Brand carries integrated estate detail. Supply carries shelves, menus, right-gate distribution plus bazar lines. Honest status compressed. Explore unchanged. Fractions brand 1.42fr, Explore 0.44fr, supply 1.28fr, honest 1.18fr.
 - Tablet two balanced columns retained. Mobile single tight stack retained with Explore in two columns. Footer legal row plus safe area unchanged with no cut-off risk.
+
+## 1.4.0 interconnected sections
+
+Every header page carries richer sections plus an Interconnected only network section. Orchards, Bazar and Delivery anchors now land on full sections. Solar depth sits on About. Footer Explore stays seven links level with other columns. No clipping rules changed. Mobile stacks network cards in one column.

@@ -1,5 +1,13 @@
 # Changelog
 
+## Interconnected network 1.4.0 — 2 January 2027
+
+- Footer level fix from 1.3.2 retained. Explore keeps seven links with Orchards kept and Bazar removed from footer Explore only.
+- Outbound audit completed. This site now sends people only to interconnected ventures plus Omor Consortium as central hub. Verified live sister links: DailyBasket, Saffron Dine, SwiftHaul, Community Complex plus Omor Consortium on hriduan-workspace.github.io, each curl checked at 200 before linking. BijliBondhu Smart Farm is named with live link Not stated because no verified live address was found. Farzana Foundation is named as the connected charity under the Omor Consortium umbrella with live link Not stated because the renamed address returned 404 at check time. The old foundation name count is zero in shipped files.
+- Real flow explained on every page. Produce moves to DailyBasket shelves, Saffron Dine menus and the estate bazar. SwiftHaul distributes through the right gate. BijliBondhu systems are planned for estate energy and smart farm sensing. Community Complex stays separate with agreed support only.
+- Every header page gained richer honest sections. Estate gained systems plus a full Orchards section. Produce gained harvest flow. Livestock gained animal flow. Visit gained full Bazar plus Delivery sections. About gained connected purpose with Solar depth. Contact gained enquiry routes. Home gained the estate engine. Four new exact high-resolution images ship at 960 by 480 retina size: dairy shed, fish harvest, solar greenhouse plus packing shed, generated at 1920 by 960 native.
+- Asset links versioned with ?v=140 plus audit-140 marker. Suite grew to 891 checks with outbound allowlist, network presence, renamed foundation, richer section plus new image assertions. Comma rule clean. Dark plus light parity holds.
+
 ## Footer Explore level 1.3.2 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.3.1 measured brand, supply plus honest bottoms aligned about 60 pixels above the divider, while eight-link Explore ended about 25 pixels above the divider and overshot the other bottoms by about 35 pixels. The footer grew taller with an empty band under the text columns.

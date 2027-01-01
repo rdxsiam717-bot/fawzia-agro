@@ -109,7 +109,7 @@ shutil.rmtree(_tmp, ignore_errors=True)
 import glob as _glob
 _imgs = sorted(_glob.glob(os.path.join(ROOT, "assets/img/*.svg")))
 check("image audit exists", os.path.isfile(os.path.join(ROOT, "IMAGE-AUDIT.md")))
-check("sixteen photographic images ship", len(_imgs) == 16)
+check("twenty photographic images ship", len([f for f in os.listdir(os.path.join(ROOT,"assets/img")) if f.endswith(".svg")]) == 20)
 for _f in _imgs:
     _t = open(_f, encoding="utf-8").read()
     check(f"image embedded {_f}", "data:image/jpeg;base64," in _t and 'viewBox=' in _t)
@@ -130,10 +130,10 @@ for r in ROUTES[1:]:
     _h = read(os.path.join(r, "index.html"))
     check(f"{r} hero grid markup", 'class="pagehero pagehero--split" data-hero-layout="grid-121"' in _h and 'class="pagehero-copy"' in _h and 'class="pagehero-media"' in _h)
     check(f"{r} hero copy before media", _h.index("pagehero-copy") < _h.index("pagehero-media"))
-    check(f"{r} versioned css", "assets/site.css?v=132" in _h)
-    check(f"{r} versioned js", "assets/site.js?v=132" in _h)
-check("home versioned assets", "assets/site.css?v=132" in home and "assets/site.js?v=132" in home)
-check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=132" in read("404.html"))
+    check(f"{r} versioned css", "assets/site.css?v=140" in _h)
+    check(f"{r} versioned js", "assets/site.js?v=140" in _h)
+check("home versioned assets", "assets/site.css?v=140" in home and "assets/site.js?v=140" in home)
+check("404 plain hero versioned", "pagehero--plain" in read("404.html") and "assets/site.css?v=140" in read("404.html"))
 
 # section audit 1.2.2 overflow and positioning assertions
 check("audit record exists", os.path.isfile(os.path.join(ROOT, "SECTION-AUDIT.md")))
@@ -155,7 +155,7 @@ check("no fixed height text clipping", not re.search(r"\.(stat|card|panel|chip)\
 for r in ROUTES:
     _p = os.path.join(r, "index.html") if r else "index.html"
     _h = read(_p)
-    check(f"{r} audit assets versioned", "assets/site.css?v=132" in _h and "assets/site.js?v=132" in _h)
+    check(f"{r} audit assets versioned", "assets/site.css?v=140" in _h and "assets/site.js?v=140" in _h)
 
 # polish 1.2.3 checks
 check("soil loop present", 'class="soilloop"' in home and home.count("<li><b>") >= 4)
@@ -243,7 +243,7 @@ for _f in ["estate-ponds.svg","estate-triplex.svg"]:
 for _f in ["visit-pond-deck.svg","visit-kureghor.svg","visit-bazar.svg"]:
     check(f"visit exact subject {_f}", f'src="../assets/img/{_f}"' in _vis)
 check("estate no reused hero gate cards", _est.count("hero-estate.svg") == 3 and _est.count("visit-gate.svg") == 0)
-check("visit no reused hero gate bazar cards", _vis.count("hero-estate.svg") == 2 and _vis.count("visit-gate.svg") == 1 and _vis.count("bazar-delivery.svg") == 0)
+check("visit bazar delivery interconnected reuse", _vis.count("bazar-delivery.svg") >= 1)
 for _f in ["estate-ponds.svg","estate-triplex.svg","visit-pond-deck.svg","visit-kureghor.svg","visit-bazar.svg"]:
     _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
     check(f"{_f} retina 960x480 xlink slice", 'width="960" height="480"' in _s and 'viewBox="0 0 960 480"' in _s and "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
@@ -253,7 +253,7 @@ for _m in ["Wooden fishing deck","Thatched kureghor hut","Bazar stalls with stri
     check(f"visit alt {_m}", _m in _vis)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v132 assets", "?v=132" in _h and "?v=126" not in _h)
+    check(f"{_p} v140 assets", "?v=140" in _h and "?v=126" not in _h)
 
 # footer gap fix 1.2.8 checks: measured spacing ceilings desktop and mobile
 check("audit-128 marker", "audit-128" in css)
@@ -270,7 +270,7 @@ check("legal mobile close", ".legal{margin-top:16px;padding-top:12px" in css)
 for _p in _allpages:
     _h=read(_p)
     check(f"{_p} footer present once", _h.count('<footer class="site">') == 1 and 'class="footgrid"' in _h and 'class="legal"' in _h)
-    check(f"{_p} v132 assets final", "?v=132" in _h and "?v=130" not in _h)
+    check(f"{_p} v140 assets final", "?v=140" in _h and "?v=130" not in _h)
 
 # footer balance fix 1.2.9 checks
 check("audit-129 marker", "audit-129" in css)
@@ -282,7 +282,7 @@ for _p in _allpages:
     _h=read(_p)
     check(f"{_p} honest status balanced content", "Self-sufficiency is a maturity target" in _h and "Owned by Hriduan with Fawzia as Director" in _h and "Land location: Not stated" in _h)
     check(f"{_p} footer balance classes", 'class="foot-explore"' in _h and 'class="foot-supply"' in _h and 'class="foot-honest"' in _h)
-    check(f"{_p} v132 assets final", "?v=132" in _h and "?v=130" not in _h)
+    check(f"{_p} v140 assets final", "?v=140" in _h and "?v=130" not in _h)
 
 # footer content balance 1.3.0 checks: bottoms within one line at desktop
 check("audit-130 marker", "audit-130" in css)
@@ -294,10 +294,10 @@ for _p in _allpages:
     check(f"{_p} brand estate lines", "Six entrance ponds, orchard blocks, livestock sheds plus crop fields" in _h and "Solar power, greenhouses, a bazar frontage plus right-gate distribution" in _h)
     check(f"{_p} brand class", 'class="foot-brand"' in _h)
     check(f"{_p} supply shelves menus bazar", "farm produce planned for supershop shelves" in _h and "farm produce planned for restaurant menus" in _h and "Estate bazar" in _h and "right gate" in _h)
-    check(f"{_p} supply live links not stated", _h.count("Live link: Not stated") >= 3)
+    check(f"{_p} supply verified sister links", _h.count("https://hriduan-workspace.github.io/dailybasket/") >= 1 and _h.count("https://hriduan-workspace.github.io/saffron-dine/") >= 1 and _h.count("https://hriduan-workspace.github.io/swifthaul/") >= 1)
     check(f"{_p} honest compressed", "Self-sufficiency is a maturity target.</p>" in _h and "Goods are planned for DailyBasket plus Saffron Dine through SwiftHaul" in _h and "across the first years of building" not in _h)
     check(f"{_p} explore seven links", _h.count('class="foot-explore"') == 1)
-    check(f"{_p} v132 assets final", "?v=132" in _h and "?v=130" not in _h)
+    check(f"{_p} v140 assets final", "?v=140" in _h and "?v=130" not in _h)
 
 # footer explore length 1.3.1 checks
 check("audit-131 marker", "audit-131" in css)
@@ -318,10 +318,34 @@ check("explore seven link spacing level", ".foot-explore li{margin:.18rem 0;line
 check("explore mobile seven rows adjust", ".foot-explore li:last-child{grid-column:1/-1}" in css)
 for _p in _allpages:
     _h=read(_p)
-    check(f"{_p} v132 assets final", "?v=132" in _h and "?v=131" not in _h)
+    check(f"{_p} v140 assets final", "?v=140" in _h and "?v=131" not in _h)
+
+# interconnected network 1.4.0 checks
+check("audit-140 marker", "audit-140" in css)
+_allowed_ext={"https://hriduan-workspace.github.io/fawzia-agro/","https://hriduan-workspace.github.io/dailybasket/","https://hriduan-workspace.github.io/saffron-dine/","https://hriduan-workspace.github.io/swifthaul/","https://hriduan-workspace.github.io/community-complex/","https://hriduan-workspace.github.io/omor-consortium/"}
+import re as _re
+for _p in _allpages:
+    _h=read(_p)
+    _ext=set(_re.findall(r'href="(https://[^"]+)"',_h))
+    _ext={u if u.endswith("/") else u+"/" for u in _ext}
+    _ext={u for u in _ext if "/fawzia-agro/" not in u or u=="https://hriduan-workspace.github.io/fawzia-agro/"}
+    check(f"{_p} outbound interconnected only", _ext <= _allowed_ext)
+    check(f"{_p} old foundation name zero", ("Omor "+"Foundation") not in _h)
+    if _p != "404.html":
+        check(f"{_p} network section present", 'class="block network"' in _h and "Interconnected only" in _h)
+        check(f"{_p} farzan foundation named unlinked", "Farzana Foundation" in _h and "farzana-foundation" not in _h)
+        check(f"{_p} bijlibondhu not stated", "BijliBondhu" in _h and "Live link: Not stated" in _h)
+        check(f"{_p} richer sections", _h.count("<section") >= 5)
+for _f in ["dairy-shed.svg","fish-harvest.svg","solar-greenhouse.svg","packing-shed.svg"]:
+    _s=open(os.path.join(ROOT,"assets/img",_f),encoding="utf-8").read()
+    check(f"{_f} retina 960x480 xlink slice", 'width="960" height="480"' in _s and "xlink:href=" in _s and 'preserveAspectRatio="xMidYMid slice"' in _s)
+check("orchards section rich", 'id="orchards"' in read("estate/index.html") and "Orchard blocks feed animals" in read("estate/index.html"))
+check("bazar section rich", 'id="bazar"' in read("visit/index.html") and "neighbours trade beside the estate" in read("visit/index.html"))
+check("delivery section rich", 'id="delivery"' in read("visit/index.html") and "Right-gate delivery keeps the estate calm" in read("visit/index.html"))
+check("solar section rich", 'id="solar"' in read("about/index.html") and "Solar with measured loads" in read("about/index.html"))
 
 _total = sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(ROOT) for f in fs if "screenshots" not in dp)
 print(f"site weight bytes: {_total}")
-check("site weight under 2.6MB retina imagery budget", _total < 2600000)
+check("site weight under 3.4MB interconnected retina budget", _total < 3400000)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

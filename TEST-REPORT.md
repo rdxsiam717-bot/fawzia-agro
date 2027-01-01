@@ -82,3 +82,7 @@ Explore column narrowed to 0.48fr with brand at 1.5fr, supply at 1.32fr plus hon
 ## Footer Explore level 1.3.2
 
 738 passed with 0 failed. Browser residual on 1.3.1: brand, supply plus honest about 60 pixels above the divider, Explore about 25 pixels above the divider and about 35 pixels below the other bottoms. Bazar removed from footer Explore only, Orchards kept, seven links at tight spacing targeting bottoms within about 15 pixels and divider gaps near 25 to 35 pixels. Assertions cover seven-link exact counts, removed Bazar footer link, mobile last-row span plus ?v=132 assets on every page. Browser pixel proof pending parent check after live verification.
+
+## Interconnected network 1.4.0
+
+891 passed with 0 failed. Outbound href allowlist contains only Fawzia Agro canonical routes plus verified DailyBasket, Saffron Dine, SwiftHaul, Community Complex and Omor Consortium addresses, each curl verified 200 before linking. BijliBondhu and Farzana Foundation carry live link Not stated. Old foundation name count zero in shipped files. Four new 960 by 480 images from 1920 by 960 native generation. Footer seven-link Explore retained. Browser pixel proof pending parent check.

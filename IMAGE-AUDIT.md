@@ -63,3 +63,7 @@ High-resolution amendment: all eleven images regenerated exact-subject at 2048â€
 ## 1.2.7 exact card subjects
 
 Five generated photographs at 1920 by 960 native, visually checked one by one, shipped 960 by 480 baseline JPEG quality 70 inside slice SVG wrappers with xlink support, descriptive alt text, dimensions plus lazy loading. estate-ponds shows six ponds three each side of the entrance road with papaya banks, duck sheds plus fishing decks. estate-triplex shows the three-storey house with ground floor office entrance, gardens plus dwarf fruit trees. visit-pond-deck shows the fishing deck, shaded sitting setup, rods plus ducks. visit-kureghor shows the thatched bamboo hut with meeting table plus cushions. visit-bazar shows striped canopy stalls laden with mangoes, papayas, eggs, rice sacks plus vegetables with no identifiable faces. Sixteen photographic images ship in total. No Bangladesh map is used.
+
+## 1.4.0 new images
+
+Dairy shed, fish harvest, solar greenhouse and packing shed generated exact subject at 1920 by 960 native, viewed before shipping, encoded baseline JPEG quality 70 inside 960 by 480 slice SVG wrappers with xlink support, alt text, dimensions and lazy loading.
