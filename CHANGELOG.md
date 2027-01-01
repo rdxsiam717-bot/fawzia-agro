@@ -1,5 +1,14 @@
 # Changelog
 
+## Full section audit 1.2.2 — 1 January 2027
+
+- Every section audited at mobile, tablet, laptop, PC and TV widths by CSS rule analysis. Record in SECTION-AUDIT.md.
+- Header fixed for laptop crowding with compact rules, Sign in hidden under 1180 pixels and hamburger mode under 1020 pixels.
+- Mobile Enquire now becomes a deliberate full width row so the header never folds messily.
+- Every grid moved to minmax columns with min-width guards, so cards, stats, panels and footer cannot clip or overflow.
+- Banner photo height contained on mobile. Search dialog bounded. Tables scroll inside their wrapper only.
+- TV rules widen content at 2200 pixels and beyond. Asset links versioned with ?v=122. Suite grew to 414 checks.
+
 ## Inner hero grid fix 1.2.1 — 1 January 2027
 
 - Browser proof at 1920 pixels showed inner heroes still rendering photo left with empty space right after 1.2.0.

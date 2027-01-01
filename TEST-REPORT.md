@@ -2,7 +2,7 @@
 
 ## Automated suite
 
-`python3 tests/test_site.py` — 391 passed, 0 failed.
+`python3 tests/test_site.py` — 414 passed, 0 failed.
 
 Coverage: seven routes present, unique titles and descriptions, canonical and Open Graph and structured data per route, no file-name links, every internal link resolves, skip link, theme toggle, network footer, comma rule, religious-event ban, decorative SVG labelling, sitemap and robots, no CNAME file, dark and light tokens, breakpoints at 560, 820, 1020 and 1800 pixels, reduced motion, visible focus, tap targets of at least 44 pixels, theme persistence code, home design markers, honest maturity wording, ownership wording, Community Complex separation.
 
@@ -42,3 +42,7 @@ IMAGE-AUDIT.md records every concept slot and every shipped image. The generated
 ## Inner hero grid fix 1.2.1
 
 Browser verification at 1920 by 959 showed the 1.2.0 absolute photo rule not producing side by side inner heroes live. Curl comparison proved live CSS and live estate HTML identical to local files, with the 1.2.0 rule present, so the fault sat in the layout approach itself rather than deployment lag. Version 1.2.1 replaces it with explicit grid markup on all six inner routes: pagehero-copy first, pagehero-media second, columns minmax(0,1.12fr) and minmax(0,.88fr), media image filling its column with object-fit cover, single column stacking under 820 pixels. Asset links carry ?v=121 everywhere. Suite result 391 passed with 0 failed. Local server returned 200 for all seven routes, 404 page, sitemap, robots, versioned CSS and JavaScript plus hero images. Pixel proof stays with the parent browser pass.
+
+## Full section audit 1.2.2
+
+SECTION-AUDIT.md records header, hero, stat band, produce cards, bazar banner, sustainability and visit panels, inner sections, footer, search dialog and theme toggle at 390, 768, 1280, 1920 and 2560 pixel widths. Fixes cover laptop header crowding, mobile header folding, fractional grid overflow, banner photo stretch, dialog bounds and table scroll containment. Suite result 414 passed with 0 failed, including overflow and positioning assertions. Pixel proof stays with the parent browser pass on home, estate and produce at wide and narrow widths.

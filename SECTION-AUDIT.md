@@ -1,0 +1,48 @@
+# Section audit 1.2.2 — every section, every width
+
+Widths checked by CSS rule analysis: mobile 390, tablet 768, laptop 1280, PC 1920, TV 2560.
+Pixel proof rests with the parent browser pass. This audit fixes every rule-level risk found.
+
+## Header and navigation
+- Risk at 821 to 1350 pixels: logo, eight nav links, search, Sign in, Enquire now and theme toggle exceeded the wrap and folded into a messy second row.
+- Fix: compact gaps and type under 1240 pixels, Sign in hidden under 1180 pixels, clean hamburger mode under 1020 pixels with the menu opening as a full width column.
+- Risk at 390 pixels: logo, menu, search, Enquire now and toggle could not share one row.
+- Fix: smaller logo and 44 pixel icon buttons under 560 pixels, Enquire now becomes a deliberate full width second row.
+
+## Home hero
+- Risk: fractional grid columns without minimums let long eyebrow or headline text force overflow.
+- Fix: minmax(0, ...) columns, min-width 0 on copy and art, eyebrow and buttons wrap within bounds, chips capped to the art width.
+- Tablet and mobile stack to one column with chips inside the photo area. TV gains a taller hero.
+
+## Stat band
+- Risk: six fractional columns squeezed numbers and text at laptop width.
+- Fix: minmax columns, stat min-width 0, number size clamped. Two columns at tablet, one at mobile.
+
+## Produce cards
+- Risk: fractional columns plus fixed art height could clip imagery.
+- Fix: minmax columns, card min-width 0, art keeps aspect ratio with height auto. Two columns at tablet, one at mobile.
+
+## Bazar banner
+- Risk: photo height 100 percent inside an auto mobile row could stretch or leave empty space.
+- Fix: minmax columns on desktop, single column under 820 pixels with photo height auto and capped at 300 pixels.
+
+## Sustainability and visit panels
+- Risk: two column grid without minimums at tablet widths.
+- Fix: minmax columns, panel min-width 0, single column under 820 pixels, panel photo aspect contained.
+
+## Inner page heroes and sections
+- Grid rebuild from 1.2.1 retained: copy left, media right, stacked under 820 pixels.
+- Tables scroll inside their wrapper only, with a 560 pixel table minimum, so the page itself never scrolls sideways.
+- Headings, paragraphs, list items and table cells wrap long words instead of clipping.
+
+## Footer
+- Risk: fractional columns squeezed link lists at tablet width.
+- Fix: minmax columns, two columns at tablet, one at mobile, legal row wraps.
+
+## Search dialog and theme toggle
+- Dialog width capped at 92vw with max height 86vh and internal scroll. Toggle stays a 44 to 48 pixel tap target at every width.
+
+## Global guards
+- Horizontal scroll clipped at the root. Images and SVG capped at container width.
+- Buttons wrap text and centre within bounds. Route dots flex from a 40 pixel basis.
+- TV at 2200 pixels and wider: content max grows to 1760 pixels with 20 pixel body type, so side empty space stays proportionate.
