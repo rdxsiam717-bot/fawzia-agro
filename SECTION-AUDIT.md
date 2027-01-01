@@ -73,6 +73,14 @@ Footer audited at 1920, 1280, 1024, 768, 430, 390 plus 360 pixel widths by CSS r
 - Desktop content distribution fixed honestly. Brand carries integrated estate detail. Supply carries shelves, menus, right-gate distribution plus bazar lines. Honest status compressed. Explore unchanged. Fractions brand 1.42fr, Explore 0.44fr, supply 1.28fr, honest 1.18fr.
 - Tablet two balanced columns retained. Mobile single tight stack retained with Explore in two columns. Footer legal row plus safe area unchanged with no cut-off risk.
 
+## Network alignment polish 1.4.1 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.4.0 passed footer level with all column bottoms about 20 pixels above the divider. Solar plus orchard link-less cards had larger copy-to-pill gaps. The interconnected bottom row was text only with uneven empty space and links not bottom aligned.
+- Bottom row is now photographic cards for BijliBondhu Smart Farm, Community Complex plus Omor Consortium, using exact estate imagery already shipped. Card links and notes sit in a bottom-aligned row with pills aligned below them on every card. Solar cards carry a BijliBondhu flow note with live link Not stated. Orchard field and forage cards carry DailyBasket plus Saffron Dine flow links.
+- Farzana Foundation live address verified at 200 before linking. It is now linked in the network section and footer honest status on every page as the connected charity under the Omor Consortium umbrella. BijliBondhu slug checked at 404, so it stays named with live link Not stated. Old foundation names remain zero.
+- Completeness recomputed with the same rubric. Home 94 percent, Estate 95 percent, Produce 86 percent, Livestock 83 percent, Visit 87 percent, About 87 percent plus Contact 81 percent.
+- Asset links versioned with ?v=141 plus audit-141 marker. Suite grew to 959 checks. Comma rule clean. Dark plus light parity holds. Footer level retained.
+
 ## 1.4.0 interconnected sections
 
 Every header page carries richer sections plus an Interconnected only network section. Orchards, Bazar and Delivery anchors now land on full sections. Solar depth sits on About. Footer Explore stays seven links level with other columns. No clipping rules changed. Mobile stacks network cards in one column.

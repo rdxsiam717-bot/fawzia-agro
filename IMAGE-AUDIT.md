@@ -64,6 +64,14 @@ High-resolution amendment: all eleven images regenerated exact-subject at 2048â€
 
 Five generated photographs at 1920 by 960 native, visually checked one by one, shipped 960 by 480 baseline JPEG quality 70 inside slice SVG wrappers with xlink support, descriptive alt text, dimensions plus lazy loading. estate-ponds shows six ponds three each side of the entrance road with papaya banks, duck sheds plus fishing decks. estate-triplex shows the three-storey house with ground floor office entrance, gardens plus dwarf fruit trees. visit-pond-deck shows the fishing deck, shaded sitting setup, rods plus ducks. visit-kureghor shows the thatched bamboo hut with meeting table plus cushions. visit-bazar shows striped canopy stalls laden with mangoes, papayas, eggs, rice sacks plus vegetables with no identifiable faces. Sixteen photographic images ship in total. No Bangladesh map is used.
 
+## Network alignment polish 1.4.1 â€” 2 January 2027
+
+- Browser check at 1920 pixels on live 1.4.0 passed footer level with all column bottoms about 20 pixels above the divider. Solar plus orchard link-less cards had larger copy-to-pill gaps. The interconnected bottom row was text only with uneven empty space and links not bottom aligned.
+- Bottom row is now photographic cards for BijliBondhu Smart Farm, Community Complex plus Omor Consortium, using exact estate imagery already shipped. Card links and notes sit in a bottom-aligned row with pills aligned below them on every card. Solar cards carry a BijliBondhu flow note with live link Not stated. Orchard field and forage cards carry DailyBasket plus Saffron Dine flow links.
+- Farzana Foundation live address verified at 200 before linking. It is now linked in the network section and footer honest status on every page as the connected charity under the Omor Consortium umbrella. BijliBondhu slug checked at 404, so it stays named with live link Not stated. Old foundation names remain zero.
+- Completeness recomputed with the same rubric. Home 94 percent, Estate 95 percent, Produce 86 percent, Livestock 83 percent, Visit 87 percent, About 87 percent plus Contact 81 percent.
+- Asset links versioned with ?v=141 plus audit-141 marker. Suite grew to 959 checks. Comma rule clean. Dark plus light parity holds. Footer level retained.
+
 ## 1.4.0 new images
 
 Dairy shed, fish harvest, solar greenhouse and packing shed generated exact subject at 1920 by 960 native, viewed before shipping, encoded baseline JPEG quality 70 inside 960 by 480 slice SVG wrappers with xlink support, alt text, dimensions and lazy loading.

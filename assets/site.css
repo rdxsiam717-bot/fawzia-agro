@@ -280,3 +280,12 @@ footer.site .logo{line-height:1.15}
 .card .body .textlink{display:inline-block;margin:.35rem 0 .2rem}
 footer.site .foot-supply a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.netmore{grid-template-columns:1fr}}
+
+/* network alignment polish 1.4.1 audit-141: bottom-aligned links and pills, photographic bottom row, Farzana Foundation linked */
+.card .body p:has(>.textlink){margin-top:auto;margin-bottom:0}
+.card .body .netlink{margin-top:auto;margin-bottom:0}
+.card .body .netnote{color:var(--muted);font-weight:700;font-size:.95rem}
+.card .tag{margin-top:.65rem}
+.netmore .card .body .kicker{margin-bottom:.15rem}
+footer.site .foot-honest a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){.netmore{grid-template-columns:minmax(0,1fr)}}
