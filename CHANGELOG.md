@@ -1,5 +1,12 @@
 # Changelog
 
+## Footer content balance 1.3.0 — 2 January 2027
+
+- Browser check at 1920 pixels on live 1.2.9 confirmed tight gaps with legal row passing. Column bottoms were not aligned. Honest status ended about 20 pixels above the divider. Explore ended about 50 pixels above. Supply network ended about 105 pixels above. Brand ended about 185 pixels above. Left plus centre read empty while the right read dense.
+- Content redistributed honestly with no invented facts. Brand gained true estate lines covering six entrance ponds, orchard blocks, livestock sheds, crop fields, solar power, greenhouses, bazar frontage plus right-gate distribution. Supply network gained supershop shelves, restaurant menus plus estate bazar lines with live links still Not stated. Honest status compressed by two lines. Explore kept at six links.
+- Desktop fractions tweaked to brand 1.42fr, Explore 0.44fr, supply 1.28fr plus honest 1.18fr so the Explore gutter narrows further. Target column bottoms within about 25 pixels at 1920 pixels. Tablet stays two balanced columns. Mobile stacks tight with Explore links in two columns. Dark plus light parity holds. Comma rule clean.
+- Asset links versioned with ?v=130 plus audit-130 marker. Suite grew to 698 checks with footer bottom-balance content assertions.
+
 ## Footer balance fix 1.2.9 — 2 January 2027
 
 - Browser check at 1920 pixels on live 1.2.8 confirmed tight professional footer spacing with no cut-off. Residual faults were balance faults. The narrow Explore column left about 190 pixels of visual void before Supply network. Honest status ended about 100 pixels above the divider while the centre columns ran longest.
